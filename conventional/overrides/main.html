@@ -37,7 +37,7 @@ footer { margin:clamp(5rem,10vw,9rem) 0 2.5rem; align-items:baseline; }
 }
 .terminal-launch { position:fixed; right:max(1.25rem,env(safe-area-inset-right)); bottom:max(1rem,env(safe-area-inset-bottom)); padding:.65rem 1rem; border-radius:2rem; background:var(--ink); color:var(--paper); text-decoration:none; font:.9rem/1.6 Consolas,monospace; }
 footer { padding-bottom:3rem; }
-#shell { width:min(56rem,94vw); height:min(39rem,calc(100dvh - 8rem)); padding:0; border:0; overflow:visible; background:transparent; }
+#shell { --gap:clamp(.5rem,2vw,2rem); inset:var(--gap) var(--gap) auto; margin:0 auto; width:calc(100% - var(--gap) - var(--gap)); max-width:none; height:calc(100dvh - var(--gap) - max(4.5rem,calc(env(safe-area-inset-bottom) + 3.5rem))); max-height:none; padding:0; border:0; overflow:visible; background:transparent; }
 #shell::backdrop { background:rgb(24 28 24 / 50%); }
 .shell-window { position:absolute; inset:0; overflow:hidden; border-radius:12px; }
 .shell-window iframe { position:absolute; --gutter:clamp(8px,1.5vw,20px); inset:calc(0px - var(--gutter)) auto auto calc(0px - var(--gutter)); width:calc(100% + 2 * var(--gutter)); height:calc(100% + 2 * var(--gutter)); border:0; }
