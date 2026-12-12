@@ -6,6 +6,9 @@
 :root { --ink:#242823; --paper:#f9f8f3; --accent:#80442e; --rail:clamp(10rem,21vw,19rem); }
 * { box-sizing:border-box; }
 html { background:var(--paper); color:var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior:smooth; }
+}
 body { max-width:76rem; margin:auto; padding:0 clamp(1.35rem,6vw,5.5rem); font:1.04rem/1.65 system-ui,sans-serif; }
 a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:.25em; }
 a:hover { text-decoration-thickness:2px; }
