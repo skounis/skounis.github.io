@@ -3,14 +3,14 @@
 <title>Stavros Kounis &mdash; Enterprise architecture</title>
 <meta name="description" content="Stavros Kounis, enterprise architect and software engineer in Brussels. Selected work in European digital identity and cross-border public infrastructure.">
 <style>
-:root { --ink:#242823; --paper:#f9f8f3; --accent:#80442e; --rule:#cfcec3; --rail:clamp(10rem,21vw,19rem); }
+:root { --ink:#242823; --paper:#f9f8f3; --accent:#80442e; --rail:clamp(10rem,21vw,19rem); }
 * { box-sizing:border-box; }
 html { background:var(--paper); color:var(--ink); }
 body { max-width:76rem; margin:auto; padding:0 clamp(1.35rem,6vw,5.5rem); font:1.04rem/1.65 system-ui,sans-serif; }
 a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:.25em; }
 a:hover { text-decoration-thickness:2px; }
 a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
-header { display:flex; align-items:baseline; justify-content:space-between; padding:1.45rem 0; border-bottom:1px solid var(--ink); }
+header { display:flex; align-items:baseline; justify-content:space-between; padding:1.45rem 0; }
 .name { font:1.4rem Georgia,serif; color:inherit; text-decoration:none; letter-spacing:-.04em; }
 nav { display:flex; gap:1.4rem; font-size:.9rem; }
 nav a { color:inherit; }
@@ -20,15 +20,15 @@ h1,h3,footer h2 { font-family:Georgia,'Times New Roman',serif; font-weight:norma
 h1 { margin:.28em 0 .45em; font-size:clamp(3rem,7.6vw,6.6rem); letter-spacing:-.065em; line-height:1.02; }
 h1 em { color:var(--accent); font-weight:normal; }
 .intro { margin:0 0 0 var(--rail); max-width:32em; font-size:clamp(1.1rem,1.8vw,1.36rem); }
-.section-title { color:var(--ink); padding-bottom:.8rem; border-bottom:1px solid var(--ink); }
-.entry,footer { display:grid; grid-template-columns:var(--rail) minmax(0,1fr); padding:clamp(2rem,4vw,3.8rem) 0; }
-.entry + .entry { border-top:1px solid var(--rule); }
+.section-title { color:var(--accent); margin:0 0 clamp(1.75rem,4vw,3rem); letter-spacing:.045em; }
+.entry,footer { display:grid; grid-template-columns:var(--rail) minmax(0,1fr); }
+.entry + .entry { margin-top:clamp(3rem,6.5vw,5.75rem); }
 .entry .meta,footer .meta { padding-top:.35rem; }
 h3,footer h2 { margin:0; font-size:clamp(1.8rem,3.4vw,3rem); line-height:1.12; letter-spacing:-.045em; }
-.entry div p,footer div p { max-width:56ch; margin:.9rem 0; }
-footer { border-top:1px solid var(--ink); margin:2rem 0; }
+.entry div p,footer div p { max-width:56ch; margin:.75rem 0 0; }
+footer { margin:clamp(5rem,10vw,9rem) 0 2.5rem; align-items:baseline; }
 @media(max-width:640px) {
-  .entry,footer { grid-template-columns:1fr; gap:.7rem; }
+  .entry,footer { grid-template-columns:1fr; gap:.45rem; }
   .intro { margin-left:0; }
   h1 { font-size:clamp(2.6rem,9vw,3.6rem); }
 }
@@ -37,13 +37,13 @@ footer { border-top:1px solid var(--ink); margin:2rem 0; }
 <main id="top">
 <section class="hero"><p class="meta">Enterprise architect &amp; software engineer<br>Brussels, Belgium</p>
 <h1>Public systems that<br>work <em>across borders.</em></h1>
-<p class="intro">Complex enterprise systems have boundaries too. I help business and technology leaders set a shared direction and guide their organisations through complex change.</p></section>
+<p class="intro">Complex enterprise systems have boundaries too. I help business and technology leaders shape a shared direction and see it through to delivery.</p></section>
 <section id="projects" aria-labelledby="work-title"><h2 class="section-title" id="work-title">Selected work</h2>
-<article class="entry"><p class="meta">Current work</p><div><h3>European digital identity</h3><p>I lead the standardisation strategy for the EU Digital Identity Wallet. The work centres on a practical question: which technical rules do teams need to agree on so that a wallet built in one country can be used in another?</p><a href="https://eudi.dev/latest/technical-specifications/">Explore the wallet specifications <span aria-hidden="true">&nearr;</span></a></div></article>
-<article class="entry"><p class="meta">2021 &mdash; 2023</p><div><h3>From an EU certificate to a global health network</h3><p>For the EU Digital COVID Certificate, I contributed to the technical specification and oversaw development of the EU gateway. Two years later, I supported the World Health Organization as it adopted that technology for its Global Digital Health Certification Network.</p></div></article>
-<article class="entry"><p class="meta">From 2023</p><div><h3>OpenWallet Foundation</h3><p>I served as Vice Chair of the Technical Advisory Council and became Chair in February 2025.</p><a href="https://tac.openwallet.foundation/meetings/2025/2025-02-05/">Read the council minutes <span aria-hidden="true">&nearr;</span></a></div></article>
+<article class="entry"><p class="meta">Current work</p><div><h3>European digital identity</h3><p>I lead the standardisation strategy for the EU Digital Identity Wallet. We enable Member States to deliver interoperable wallets across the Union.</p></div></article>
+<article class="entry"><p class="meta">2021 &mdash; 2023</p><div><h3>EU Digital COVID Certificate</h3><p>I connected the people making decisions with those building the EU Digital COVID Certificate. I oversaw development of the EU gateway and later supported the World Health Organization&#39;s adoption of the certificate technology.</p></div></article>
+<article class="entry"><p class="meta">From 2023</p><div><h3>OpenWallet Foundation</h3><p>I served as Vice Chair of the Technical Advisory Council and became Chair in February 2025.</p></div></article>
 </section></main>
-<footer id="contact"><p class="meta">Contact</p><div><h2>Work with me</h2><p>Perhaps you need to modernise a platform that several teams rely on, or bring independent organisations together around a common standard. I'd be glad to hear what you're working on.</p><a href="https://www.linkedin.com/in/stavroskounis/">Get in touch on LinkedIn <span aria-hidden="true">&nearr;</span></a></div></footer>
+<footer id="contact" aria-label="Contact"><p class="meta">Brussels, Belgium</p><div><a href="https://www.linkedin.com/in/stavroskounis/">LinkedIn <span aria-hidden="true">&nearr;</span></a></div></footer>
+
 
 </body></html>
-
