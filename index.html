@@ -1,364 +1,92 @@
----
-layout: default
----
-
-<div class="sidebar sidebar-fixed" style="display:none">
-    <button class="btn-sidebar btn-sidebar-close"> <i class="icon icon-close"></i></button>
-
-    <div class="widget-area">
-        <aside class="widget widget-profile">
-            <div class="profile-photo">
-                <img src="images/rs-photo-v2.jpg" alt="Stavros Kounis"/>
-            </div>
-            <div class="profile-info">
-                <h2 class="profile-title">{{ site.fullname }}</h2>
-                <h3 class="profile-position">{{ site.slogan }}</h3>
-            </div>
-        </aside><!-- .widget-profile -->
-
-        <aside class="widget widget_search">
-            <h2 class="widget-title">Search</h2>
-            <form class="search-form">
-                <label class="ripple">
-                    <span class="screen-reader-text">Search for:</span>
-                    <input class="search-field" type="search" placeholder="Search">
-                </label>
-                <input type="submit" class="search-submit" value="Search">
-            </form>
-        </aside><!-- .widget_search -->
-
-        <aside class="widget widget_contact">
-            <h2 class="widget-title">Contact Me</h2>
-    <form class="contactForm" action="php/contact_form.php" method="post">
-      <div class="input-field">
-        <input class="contact-name" type="text" name="name"/>
-        <span class="line"></span>
-        <label>Name</label>
-      </div>
-
-      <div class="input-field">
-        <input class="contact-email" type="email" name="email"/>
-        <span class="line"></span>
-        <label>Email</label>
-      </div>
-
-      <div class="input-field">
-        <input class="contact-subject" type="text" name="subject"/>
-        <span class="line"></span>
-        <label>Subject</label>
-      </div>
-
-      <div class="input-field">
-        <textarea class="contact-message" rows="4" name="message"></textarea>
-        <span class="line"></span>
-        <label>Message</label>
-      </div>
-
-      <span class="btn-outer btn-primary-outer ripple">
-        <input class="contact-submit btn btn-lg btn-primary" type="submit" value="Send"/>
-      </span>
-
-      <div class="contact-response"></div>
-    </form>
-        </aside><!-- .widget_contact -->
-
-        <aside class="widget widget-popuplar-posts">
-            <h2 class="widget-title">Popular posts</h2>
-            <ul>
-                <li>
-                    <div class="post-media"><a href=""><img src="theme/rscard/img/uploads/thumb-78x56-1.jpg" alt=""/></a></div>
-                    <h3 class="post-title"><a href="">Standard Post Format With Featured Image</a></h3>
-                    <div class="post-info"><a href=""><i class="icon icon-comments"></i>56 comments</a></div>
-                </li>
-                <li>
-                    <div class="post-media"><a href=""><img src="theme/rscard/img/uploads/thumb-78x56-2.jpg" alt=""/></a></div>
-                    <h3 class="post-title"><a href="">Standard Post Format With Featured Image</a></h3>
-                    <div class="post-info"><a href=""><i class="icon icon-comments"></i>56 comments</a></div>
-                </li>
-                <li>
-                    <div class="post-media"><a href=""><img src="theme/rscard/img/uploads/thumb-78x56-3.jpg" alt=""/></a></div>
-                    <h3 class="post-title"><a href="">Standard Post Format With Featured Image</a></h3>
-                    <div class="post-info"><a href=""><i class="icon icon-comments"></i>56 comments</a></div>
-                </li>
-            </ul>
-        </aside><!-- .widget-popuplar-posts -->
-
-        <aside class="widget widget_tag_cloud">
-            <h2 class="widget-title">Tag Cloud</h2>
-            <div class="tagcloud">
-                <a href="" title="1 topic">Business</a>
-                <a href="" title="9 topics">City</a>
-                <a href="" title="10 topics">Creative</a>
-                <a href="" title="6 topics">Fashion</a>
-                <a href="" title="2 topics">Music</a>
-                <a href="" title="5 topics">News</a>
-                <a href="" title="9 topics">Peoples</a>
-            </div>
-        </aside><!-- .widget_tag_cloud -->
-
-        <aside class="widget widget-recent-posts">
-            <h2 class="widget-title">Recent posts</h2>
-            <ul>
-                <li>
-                    <div class="post-tag">
-                        <a href="">#Photo</a>
-                        <a href="">#Architect</a>
-                    </div>
-                    <h3 class="post-title"><a href="">Standard Post Format With Featured Image</a></h3>
-                    <div class="post-info"><a href=""><i class="icon icon-comments"></i>56 comments</a></div>
-                </li>
-                <li>
-                    <div class="post-tag">
-                        <a href="">#Photo</a>
-                        <a href="">#Architect</a>
-                    </div>
-                    <h3 class="post-title"><a href="">Standard Post Format With Featured Image</a></h3>
-                    <div class="post-info"><a href=""><i class="icon icon-comments"></i>56 comments</a></div>
-                </li>
-                <li>
-                    <div class="post-tag">
-                        <a href="">#Photo</a>
-                        <a href="">#Architect</a>
-                    </div>
-                    <h3 class="post-title"><a href="">Standard Post Format With Featured Image</a></h3>
-                    <div class="post-info"><a href=""><i class="icon icon-comments"></i>56 comments</a></div>
-                </li>
-            </ul>
-        </aside><!-- .widget-recent-posts -->
-
-        <aside class="widget widget_categories">
-            <h2 class="widget-title">Categories</h2>
-            <ul>
-                <li><a href="" title="Architecture Category Posts">Architecture</a> (9)</li>
-                <li><a href="" title="Business Category Posts">Business</a> (16)</li>
-                <li><a href="" title="Creative Category Posts">Creative</a> (18)</li>
-                <li><a href="" title="Design Category Posts">Design</a> (10)</li>
-                <li><a href="" title="Development Category Posts">Development</a> (14)</li>
-                <li><a href="" title="Education Category Posts">Education</a> (9)</li>
-            </ul>
-        </aside><!-- .widget_categories -->
-    </div><!-- .widget-area -->
-</div><!-- .sidebar -->
-
-<div class="wrapper">
-    <header class="header">
-        <div class="head-bg" style="background-image: url('theme/rscard/img/uploads/rs-cover.jpg')"></div>
-
-        <div class="head-bar">
-            <div class="head-bar-inner">
-                <div class="row">
-                    <div class="col-sm-3 col-xs-6">
-                        <a class="logo" href="index.html"><span>SK</span>ounis</a>
-          <!-- <a class="head-logo" href=""><img src="theme/rscard/img/rs-logo.png" alt="RScard"/></a> -->
-                    </div>
-
-                    <div class="col-sm-9 col-xs-6">
-                        <div class="nav-wrap">
-                            <nav class="nav">
-              <ul class="clearfix">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#portfolio">Portfolio</a> </li>
-                <!--
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#references">References</a></li>
-
-                <li>
-                  <a href="category.html">Blog</a>
-                  <ul>
-                    <li><a href="single-image.html">Image Post</a></li>
-                    <li><a href="single-slider.html">Slider Post</a></li>
-                    <li><a href="single-video.html">Video Post</a></li>
-                    <li><a href="single-audio.html">Audio Post</a></li>
-                    <li><a href="single-vimeo.html">Vimeo Post</a></li>
-                    <li><a href="single-youtube.html">Youtube Post</a></li>
-                    <li><a href="single-dailymotion.html">Dailymotion Post</a></li>
-                    <li><a href="single.html">Without Media Post</a></li>
-                    <li><a href="typography.html">Typography Page</a></li>
-                    <li><a href="404.html">404 Page</a></li>
-                  </ul>
-                </li>
-                -->
-                <li><a href="#medium">Blog</a></li>
-                <li><a href="#calendar">Calendar <span></span></a></li>
-                <li><a href="#contact">Contact <span></span></a></li>
-              </ul>
-            </nav>
-
-                            <button class="btn-mobile btn-mobile-nav" style="display:none">Menu</button>
-                            <button class="btn-sidebar btn-sidebar-open" style="display:none"><i class="icon icon-menu"></i></button>
-                        </div><!-- .nav-wrap -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header><!-- .header -->
-
-    <div class="content">
-        <div class="container">
-
-  <!-- START: PAGE CONTENT -->
-    <section id="about" class="section section-about">
-      <div class="animate-up">
-        <div class="section-box">
-          <div class="profile">
-            <div class="row">
-              <div class="col-xs-5">
-                <div class="profile-photo"><img src="images/rs-photo-v1.jpg" alt="Stavros Kounis"/></div>
-              </div>
-              <div class="col-xs-7">
-                <div class="profile-info">
-                  <div class="profile-preword"><span>Hello</span></div>
-                  <h1 class="profile-title"><span>I'm</span> {{ site.fullname }}</h1>
-                  <h2 class="profile-position">{{ site.slogan }}</h2></div>
-                                        <ul class="profile-list">
-                                            <li class="clearfix">
-                                                <strong class="title">Age</strong>
-                                                <span class="cont">{{ site.age }}</span>
-                                            </li>
-                                            <li class="clearfix">
-                                                <strong class="title">Address</strong>
-                                                <span class="cont">{{ site.address }}</span>
-                                            </li>
-                                            <li class="clearfix">
-                                                <strong class="title">E-mail</strong>
-                                                <span class="cont"><a href="{{ site.social_gplus }}">{{ site.email }}</a></span>
-                                            </li>
-                                            <li class="clearfix">
-                                                <strong class="title">Skype</strong>
-                                                <span class="cont"><a href="skype:skounis?call">{{ site.skype }}</a></span>
-                                            </li>
-                                            <li class="clearfix">
-                                                <strong class="title">Freelance</strong>
-                                                <span class="cont">Yes</span>
-                                            </li>
-                                            <li class="clearfix">
-                                                <strong class="title"><span class="button">Available</span></strong>
-                                                <span class="cont"><i class="icon icon-calendar"></i>May 1st, 2022</span>
-                                            </li>
-                                        </ul>
-              </div>
-            </div>
-          </div>
-          <div class="profile-social">
-            <ul class="social">
-              <!--
-              <li><a class="ripple-centered" href="https://www.facebook.com" target="_blank"><i class="icon icon-facebook"></i></a></li>
-              -->
-              <li><a class="ripple-centered" href="{{site.social_twitter}}" target="_blank"><i class="icon icon-twitter"></i></a></li>
-              <li><a class="ripple-centered" href="{{site.social_linkedin}}" target="_blank"><i class="icon icon-linkedin"></i></a></li>
-              <li><a class="ripple-centered" href="{{site.social_gplus}}" target="_blank"><i class="icon icon-google-plus"></i></a></li>
-              <!--
-              <li><a class="ripple-centered" href="https://dribbble.com" target="_blank"><i class="icon icon-dribbble"></i></a></li>
-              -->
-              <li><a class="ripple-centered" href="{{site.social_instagram}}" target="_blank"><i class="icon icon-instagram"></i></a></li>            </ul>
-          </div>
-        </div>
-
-        <div class="profile-btn">
-            <a class="btn btn-border ripple" href="{{site.social_linkedin}}" target="_blank">Resume</a>
-            &nbsp;
-            <a class="btn btn-border ripple" href="{{site.calendly}}" target="_blank">Schedule a call</a>
-        </div>
-
-        <div class="profile-text">
-          <p>Hello! I'm {{ site.fullname }}. Team leader and FullStack Developer specializing in mobile and web technologies. Experienced with all stages of the development cycle with strong background in project management</p>
-        </div>
-      </div>
-    </section><!-- #about -->
-
-    {% if true %}
-    {% include skills.html %}
-    {% endif %}
-
-    {% if true %}
-    {% include portfolio.html %}
-    {% endif %}
-
-    {% if false %}
-    {% include experience.html %}
-    {% endif %}
-
-    {% if false %}
-    {% include education.html %}
-    {% endif %}
-
-    {% if false %}
-    {% include clients.html %}
-    {% endif %}
-
-    {% if false %}
-    {% include references.html %}
-    {% endif %}
-
-    {% if false %}
-    {% include prices.html %}
-    {% endif %}
-
-    {% if false %}
-    {% include blog.html %}
-    {% endif %}
-
-    {% if true %}
-    {% include medium.html %}
-    {% endif %}
-
-    {% if false %}
-    {% include text.html %}
-    {% endif %}
-
-    {% if true %}
-    {% include interests.html %}
-    {% endif %}
-
-    {% if true %}
-    {% include calendar.html %}
-    {% endif %}
-
-    {% if true %}
-    {% include contact.html %}
-    {% endif %}
-
-  <!-- END: PAGE CONTENT -->
-
-        </div><!-- .container -->
-    </div><!-- .content -->
-
-    <footer class="footer">
-        <div class="footer-social">
-            <ul class="social">
-              <!--
-      <li><a class="ripple-centered" href="https://www.facebook.com" target="_blank"><i class="icon icon-facebook"></i></a></li>
-      -->
-      <li><a class="ripple-centered" href="{{site.social_twitter}}" target="_blank"><i class="icon icon-twitter"></i></a></li>
-      <li><a class="ripple-centered" href="{{site.social_linkedin}}" target="_blank"><i class="icon icon-linkedin"></i></a></li>
-      <li><a class="ripple-centered" href="{{site.social_gplus}}" target="_blank"><i class="icon icon-google-plus"></i></a></li>
-      <!--
-      <li><a class="ripple-centered" href="https://dribbble.com" target="_blank"><i class="icon icon-dribbble"></i></a></li>
-      -->
-      <li><a class="ripple-centered" href="{{site.social_instagram}}" target="_blank"><i class="icon icon-instagram"></i></a></li>
-    </ul>
-        </div>
-    </footer><!-- .footer -->
-</div><!-- .wrapper -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stavros Kounis &mdash; Enterprise architecture</title>
+<meta name="description" content="Stavros Kounis, enterprise architect and software engineer in Brussels. Selected work in European digital identity and cross-border public infrastructure.">
+<style>
+:root { --ink:#242823; --paper:#f9f8f3; --accent:#80442e; --rail:clamp(10rem,21vw,19rem); }
+* { box-sizing:border-box; }
+html { background:var(--paper); color:var(--ink); }
+body { max-width:76rem; margin:auto; padding:0 clamp(1.35rem,6vw,5.5rem); font:1.04rem/1.65 system-ui,sans-serif; }
+a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:.25em; }
+a:hover { text-decoration-thickness:2px; }
+a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+header { display:flex; align-items:baseline; justify-content:space-between; padding:1.45rem 0; }
+.name { font:1.4rem Georgia,serif; color:inherit; text-decoration:none; letter-spacing:-.04em; }
+nav { display:flex; gap:1.4rem; font-size:.9rem; }
+nav a { color:inherit; }
+.hero { padding:clamp(4rem,9vw,8rem) 0 clamp(4rem,7vw,6rem); }
+.meta,.section-title { font:normal .82rem/1.65 Consolas,'Courier New',monospace; color:#56594e; margin:0; }
+h1,h3,footer h2 { font-family:Georgia,'Times New Roman',serif; font-weight:normal; text-wrap:balance; }
+h1 { margin:.28em 0 .45em; font-size:clamp(3rem,7.6vw,6.6rem); letter-spacing:-.065em; line-height:1.02; }
+h1 em { color:var(--accent); font-weight:normal; }
+.intro { margin:0 0 0 var(--rail); max-width:32em; font-size:clamp(1.1rem,1.8vw,1.36rem); }
+.section-title { color:var(--accent); margin:0 0 clamp(1.75rem,4vw,3rem); letter-spacing:.045em; }
+.entry,footer { display:grid; grid-template-columns:var(--rail) minmax(0,1fr); }
+.entry + .entry { margin-top:clamp(3rem,6.5vw,5.75rem); }
+.entry .meta,footer .meta { padding-top:.35rem; }
+h3,footer h2 { margin:0; font-size:clamp(1.8rem,3.4vw,3rem); line-height:1.12; letter-spacing:-.045em; }
+.entry div p,footer div p { max-width:56ch; margin:.75rem 0 0; }
+footer { margin:clamp(5rem,10vw,9rem) 0 2.5rem; align-items:baseline; }
+@media(max-width:640px) {
+  .entry,footer { grid-template-columns:1fr; gap:.45rem; }
+  .intro { margin-left:0; }
+  h1 { font-size:clamp(2.6rem,9vw,3.6rem); }
+}
+.terminal-launch { position:fixed; right:max(1.25rem,env(safe-area-inset-right)); bottom:max(1rem,env(safe-area-inset-bottom)); padding:.65rem 1rem; border-radius:2rem; background:var(--ink); color:var(--paper); text-decoration:none; font:.9rem/1.6 Consolas,monospace; }
+footer { padding-bottom:3rem; }
+#shell { width:min(56rem,94vw); height:min(39rem,calc(100dvh - 8rem)); padding:0; border:0; overflow:visible; background:transparent; }
+#shell::backdrop { background:rgb(24 28 24 / 50%); }
+.shell-window { position:absolute; inset:0; overflow:hidden; border-radius:12px; }
+.shell-window iframe { position:absolute; --gutter:clamp(8px,1.5vw,20px); inset:calc(0px - var(--gutter)) auto auto calc(0px - var(--gutter)); width:calc(100% + 2 * var(--gutter)); height:calc(100% + 2 * var(--gutter)); border:0; }
+.terminal-launch { border:0; cursor:pointer; }
+</style></head><body>
+<header><a class="name" href="#top">Stavros Kounis</a><nav aria-label="Main"><a href="#projects">Work</a><a href="#contact">Contact</a></nav></header>
+<main id="top">
+<section class="hero"><p class="meta">Enterprise architect &amp; software engineer<br>Brussels, Belgium</p>
+<h1>Public systems that<br>work <em>across borders.</em></h1>
+<p class="intro">Complex enterprise systems have boundaries too. I help business and technology leaders shape a shared direction and see it through to delivery.</p></section>
+<section id="projects" aria-labelledby="work-title"><h2 class="section-title" id="work-title">Selected work</h2>
+<article class="entry"><p class="meta">Current work</p><div><h3>European digital identity</h3><p>I lead the standardisation strategy for the EU Digital Identity Wallet. We enable Member States to deliver interoperable wallets across the Union.</p></div></article>
+<article class="entry"><p class="meta">2021 &mdash; 2023</p><div><h3>EU Digital COVID Certificate</h3><p>I connected the people making decisions with those building the EU Digital COVID Certificate. I oversaw development of the EU gateway and later supported the World Health Organization&#39;s adoption of the certificate technology.</p></div></article>
+<article class="entry"><p class="meta">From 2023</p><div><h3>OpenWallet Foundation</h3><p>I served as Vice Chair of the Technical Advisory Council and became Chair in February 2025.</p></div></article>
+</section></main>
+<footer id="contact" aria-label="Contact"><p class="meta">Brussels, Belgium</p><div><a href="https://www.linkedin.com/in/stavroskounis/">LinkedIn <span aria-hidden="true">&nearr;</span></a></div></footer>
 
 
-<div class="home" style="display:none">
+<button id="shell-launch" class="terminal-launch" aria-haspopup="dialog" aria-controls="shell" aria-expanded="false"><span aria-hidden="true">&gt;_</span> Terminal</button>
+<dialog id="shell" aria-label="Interactive terminal">
+  <div class="shell-window"><iframe title="Stavros Kounis interactive terminal"></iframe></div>
+</dialog>
+<script>
+const launcher = document.getElementById('shell-launch');
+const panel = document.getElementById('shell');
+const frame = panel.querySelector('iframe');
+const shellUrl = new URL('https://shell.koun.is/');
+function focusTerminal() {
+  if (!panel.open) return;
+  frame.focus({ preventScroll: true });
+  frame.contentWindow.postMessage('shell:focus-prompt', shellUrl.origin);
+}
+frame.addEventListener('load', focusTerminal);
+panel.addEventListener('click', event => {
+  if (event.target === panel) panel.close();
+});
+launcher.addEventListener('click', () => {
+  if (panel.open) {
+    panel.close();
+    return;
+  }
+  panel.append(launcher);
+  panel.showModal();
+  launcher.setAttribute('aria-expanded', 'true');
 
-  <h1 class="page-heading">Posts</h1>
-
-  <ul class="post-list">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-
-        <h2>
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        </h2>
-      </li>
-    {% endfor %}
-  </ul>
-
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
-
-</div>
+  if (!frame.hasAttribute('src')) frame.src = shellUrl.href;
+  focusTerminal();
+});
+panel.addEventListener('close', () => {
+  panel.before(launcher);
+  launcher.setAttribute('aria-expanded', 'false');
+  launcher.focus();
+});
+</script>
+</body></html>
