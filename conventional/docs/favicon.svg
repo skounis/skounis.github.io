@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Stavros Kounis</title>
+  <rect width="64" height="64" rx="12" fill="#f9f8f3"/>
+  <path fill="#242823" d="M12 10l14-3v43l5 2v3H12v-3l5-2V15l-5-1z"/>
+  <path fill="#80442e" d="M26 35l13-13-5-1v-3h18v3l-6 2-13 12 16 15 5 2v3H41L26 39z"/>
+</svg>
