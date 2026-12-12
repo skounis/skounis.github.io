@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stavros Kounis &mdash; Enterprise architecture</title>
+<meta name="description" content="Stavros Kounis, enterprise architect and software engineer in Brussels. Selected work in European digital identity and cross-border public infrastructure.">
+<style>
+:root { --ink:#242823; --paper:#f9f8f3; --accent:#80442e; --rule:#cfcec3; --rail:clamp(10rem,21vw,19rem); }
+* { box-sizing:border-box; }
+html { background:var(--paper); color:var(--ink); }
+body { max-width:76rem; margin:auto; padding:0 clamp(1.35rem,6vw,5.5rem); font:1.04rem/1.65 system-ui,sans-serif; }
+a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:.25em; }
+a:hover { text-decoration-thickness:2px; }
+a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+header { display:flex; align-items:baseline; justify-content:space-between; padding:1.45rem 0; border-bottom:1px solid var(--ink); }
+.name { font:1.4rem Georgia,serif; color:inherit; text-decoration:none; letter-spacing:-.04em; }
+nav { display:flex; gap:1.4rem; font-size:.9rem; }
+nav a { color:inherit; }
+.hero { padding:clamp(4rem,9vw,8rem) 0 clamp(4rem,7vw,6rem); }
+.meta,.section-title { font:normal .82rem/1.65 Consolas,'Courier New',monospace; color:#56594e; margin:0; }
+h1,h3,footer h2 { font-family:Georgia,'Times New Roman',serif; font-weight:normal; text-wrap:balance; }
+h1 { margin:.28em 0 .45em; font-size:clamp(3rem,7.6vw,6.6rem); letter-spacing:-.065em; line-height:1.02; }
+h1 em { color:var(--accent); font-weight:normal; }
+.intro { margin:0 0 0 var(--rail); max-width:32em; font-size:clamp(1.1rem,1.8vw,1.36rem); }
+.section-title { color:var(--ink); padding-bottom:.8rem; border-bottom:1px solid var(--ink); }
+.entry,footer { display:grid; grid-template-columns:var(--rail) minmax(0,1fr); padding:clamp(2rem,4vw,3.8rem) 0; }
+.entry + .entry { border-top:1px solid var(--rule); }
+.entry .meta,footer .meta { padding-top:.35rem; }
+h3,footer h2 { margin:0; font-size:clamp(1.8rem,3.4vw,3rem); line-height:1.12; letter-spacing:-.045em; }
+.entry div p,footer div p { max-width:56ch; margin:.9rem 0; }
+footer { border-top:1px solid var(--ink); margin:2rem 0; }
+@media(max-width:640px) {
+  .entry,footer { grid-template-columns:1fr; gap:.7rem; }
+  .intro { margin-left:0; }
+  h1 { font-size:clamp(2.6rem,9vw,3.6rem); }
+}
+</style></head><body>
+{{ page.content }}
+</body></html>

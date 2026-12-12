@@ -1,0 +1,6 @@
+[project]
+site_name = "Stavros Kounis"
+docs_dir = "docs"
+
+[project.theme]
+custom_dir = "overrides"
