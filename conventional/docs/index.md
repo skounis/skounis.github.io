@@ -1,9 +1,15 @@
 <header><a class="name" href="#top">Stavros Kounis</a><nav aria-label="Main"><a href="#projects">Work</a><a href="#contact">Contact</a></nav></header>
 <main id="top">
 <section class="hero"><p class="meta">Enterprise architect &amp; software engineer<br>Brussels, Belgium</p>
-<h1 aria-label="Public systems that work across borders. Enterprise transformations that deliver the strategy.">
-<span class="line" aria-hidden="true"><span>Public systems that</span><span>Enterprise transformations</span></span>
-<span class="line" aria-hidden="true"><span>work <em>across borders.</em></span><span>that deliver <em>the strategy.</em></span></span>
+<h1>
+  <span class="headline">
+    <span class="line"><span>Public systems that</span></span>
+    <span class="line"><span>work <em>across borders.</em></span></span>
+  </span>
+  <span class="headline">
+    <span class="line"><span>Enterprise transformations</span></span>
+    <span class="line"><span>that deliver <em>the strategy.</em></span></span>
+  </span>
 </h1>
 <p class="intro">Whatever the complexity. Whatever the baseline.</p><p class="intro role-note">I help business and technology leaders shape a shared direction and see it through to delivery.</p></section>
 <section id="projects" aria-labelledby="work-title"><h2 class="section-title" id="work-title">Selected work</h2>
