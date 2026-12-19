@@ -54,11 +54,11 @@ footer div { display:flex; flex-wrap:wrap; gap:1.4rem; }
 .line { display:grid; overflow:hidden; }
 .line > span { grid-area:1/1; animation:reveal 13.4s cubic-bezier(.76,0,.24,1) infinite; }
 .line > span + span { animation-delay:-6.7s; }
-h1 { font-size:min(7.6vw,6.6rem); line-height:1.16; }
+.hero { container-type:inline-size; }
+h1 { font-size:min(7.6vw,6.6rem,9.2cqi); line-height:1.16; }
 .line > span { align-self:center; white-space:nowrap; }
-.line > span + span { font-size:.86em; line-height:1.35; }
 @media(max-width:640px) {
-  h1 { font-size:8vw; }
+  h1 { font-size:min(8vw,9.2cqi); }
 }
 @media(prefers-reduced-motion:reduce) {
   .line > span { animation:none; }
