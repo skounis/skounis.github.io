@@ -127,11 +127,7 @@ function highlightContact() {
       window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 2) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const accent = {
-    backgroundColor: 'rgba(128,68,46,.14)',
-    boxShadow: '0 0 0 .4rem rgba(128,68,46,.14)',
-    color: '#602d1c'
-  };
+  const accent = { textDecorationThickness: '3px' };
   for (const link of contactLinks) {
     link.animate(reduced ? [accent, accent] : [{}, accent, {}], {
       duration: reduced ? 1800 : 900,
