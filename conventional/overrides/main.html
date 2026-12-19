@@ -45,6 +45,25 @@ footer { padding-bottom:3rem; }
 .terminal-launch { border:0; cursor:pointer; }
 footer div { display:flex; flex-wrap:wrap; gap:1.4rem; }
 .intro.role-note, .entry div .role-note { margin-top:1.35rem; font-family:Georgia,serif; font-style:italic; }
+@keyframes reveal {
+  0%,44.776% { transform:translateY(0); }
+  50%,94.776% { transform:translateY(-110%); }
+  94.777% { transform:translateY(110%); }
+  100% { transform:translateY(0); }
+}
+.line { display:grid; overflow:hidden; }
+.line > span { grid-area:1/1; animation:reveal 13.4s cubic-bezier(.76,0,.24,1) infinite; }
+.line > span + span { animation-delay:-6.7s; }
+h1 { font-size:min(7.6vw,6.6rem); line-height:1.16; }
+.line > span { align-self:center; white-space:nowrap; }
+.line > span + span { font-size:.86em; line-height:1.35; }
+@media(max-width:640px) {
+  h1 { font-size:8vw; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .line > span { animation:none; }
+  .line > span + span { display:none; }
+}
 </style></head><body>
 {{ page.content }}
 <button id="shell-launch" class="terminal-launch" aria-haspopup="dialog" aria-controls="shell" aria-expanded="false"><span aria-hidden="true">&gt;_</span> Terminal</button>
