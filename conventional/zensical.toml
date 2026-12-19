@@ -1,5 +1,7 @@
 [project]
 site_name = "Stavros Kounis"
+site_url = "https://koun.is/"
+site_description = "Stavros Kounis, enterprise architect in Brussels. Delivering cross-border public systems and turning enterprise strategy into reality."
 docs_dir = "docs"
 
 [project.theme]
