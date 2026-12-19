@@ -43,7 +43,8 @@ footer { padding-bottom:3rem; }
 .shell-window { position:absolute; inset:0; overflow:hidden; border-radius:12px; }
 .shell-window iframe { position:absolute; --gutter:clamp(8px,1.5vw,20px); inset:calc(0px - var(--gutter)) auto auto calc(0px - var(--gutter)); width:calc(100% + 2 * var(--gutter)); height:calc(100% + 2 * var(--gutter)); border:0; }
 .terminal-launch { border:0; cursor:pointer; }
-.entry div .role-note { margin-top:1.35rem; font-family:Georgia,serif; font-style:italic; }
+footer div { display:flex; flex-wrap:wrap; gap:1.4rem; }
+.intro.role-note, .entry div .role-note { margin-top:1.35rem; font-family:Georgia,serif; font-style:italic; }
 </style></head><body>
 {{ page.content }}
 <button id="shell-launch" class="terminal-launch" aria-haspopup="dialog" aria-controls="shell" aria-expanded="false"><span aria-hidden="true">&gt;_</span> Terminal</button>
