@@ -115,8 +115,6 @@ Ten questions are still a small test, and Claude both wrote the second set and r
 
 ## What I didn’t expect
 
-**My first choice didn’t work.** I started with a tool that read an index created by another plugin. The plugin had changed its format, and the tool could no longer read it. I now prefer tools that own the data they depend on.
-
 **Finding a note is only half the job.** I asked about someone by first name. The search put the right note at the top, although with a weak score. Claude also looked through my email, found a more recent person with the same first name, and presented that one as the likely answer. The search had worked and the answer was still wrong. I had to add a rule: a match in my notes comes first, and the others are listed beside it.
 
 **The index needs care.** Three days after the first full indexing, 28 notes had already changed and the search didn’t know. I still refresh it by hand. Automating that is my next step.
