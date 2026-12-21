@@ -139,20 +139,20 @@ cd obsidian-rag-for-claude
 ./install.sh
 ```
 
-It downloads what it needs, all inside this folder. When it works, it ends with these two lines:
+The installer ends with:
 
 ```text
 Created vault-search.env: edit it to set the vault path and API key.
 Installed: obsidian-notes-rag 1.4.3
 ```
 
-**2. Tell it where your notes are.** Stay in the same folder and open the settings file the installer just made:
+**2. Tell it where your notes are.** Open `vault-search.env`:
 
 ```bash
 open -e vault-search.env
 ```
 
-This is the whole file. You only change the two highlighted lines:
+Set `OBSIDIAN_RAG_VAULT` to the path of your vault and `OPENAI_API_KEY` to your key:
 
 ```bash title="vault-search.env" hl_lines="8 14"
 # Copy to vault-search.env (install.sh does this) and fill in.
@@ -171,22 +171,20 @@ OBSIDIAN_RAG_VAULT="/path/to/your/Obsidian Vault"
 OPENAI_API_KEY=
 ```
 
-Put the path to your vault between the quotes, and your key right after the equals sign, without a space. The two lines then look like this:
+For example:
 
 ```bash
 OBSIDIAN_RAG_VAULT="/Users/YOUR_USER/Documents/My Vault"
 OPENAI_API_KEY=your-key-goes-here
 ```
 
-Save and close the file.
-
-**3. Choose what to leave out.** Do this before you build the index, because indexing sends the text of your notes to OpenAI. The folders to skip are in a second file:
+**3. Choose what to leave out.** Indexing sends the text of your notes to OpenAI, so first exclude the folders you want to keep private. Open `config.toml`:
 
 ```bash
 open -e config.toml
 ```
 
-The highlighted lines are the list. The `copilot` folder is only an example:
+Replace `copilot` with your own folder:
 
 ```toml title="config.toml" hl_lines="12-16"
 # obsidian-notes-rag settings that can't be set with environment variables.
@@ -208,7 +206,7 @@ extra_exclude_patterns = [
 ]
 ```
 
-Each line covers one more level of subfolders. To leave out a folder called `Private` with two levels of subfolders inside it, the list becomes:
+Each line covers one more level of subfolders. For a folder called `Private` with two levels inside it:
 
 ```toml
 extra_exclude_patterns = [
@@ -217,8 +215,6 @@ extra_exclude_patterns = [
     "Private/*/*/*",
 ]
 ```
-
-If there is nothing to leave out, keep the file as it is.
 
 **4. Build the index and try it.** For my 1,800 notes this took half an hour. Search for something you remember only vaguely:
 
@@ -233,7 +229,7 @@ If there is nothing to leave out, keep the file as it is.
 ~/Library/Application Support/Claude/claude_desktop_config.json
 ```
 
-Add this, with your own user name in the highlighted line. If the file already has an `mcpServers` part, add only the `vault-search` entry to it.
+Add the `vault-search` server and replace `YOUR_USER` with your user name. If the file already has an `mcpServers` part, add only the `vault-search` entry.
 
 ```json title="claude_desktop_config.json" hl_lines="4"
 {
