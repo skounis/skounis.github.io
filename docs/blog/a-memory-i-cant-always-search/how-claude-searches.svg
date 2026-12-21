@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 390" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#242823">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#56594e"/></marker></defs>
+<rect width="370" height="390" fill="#f9f8f3"/>
+<rect x="70" y="10" width="200" height="38" rx="6" fill="none" stroke="#242823"/>
+<text x="170.0" y="34.0" text-anchor="middle">Question</text>
+<path d="M170 48V72" fill="none" stroke="#56594e" marker-end="url(#a)"/>
+<rect x="70" y="74" width="200" height="38" rx="6" fill="none" stroke="#242823"/>
+<text x="170.0" y="98.0" text-anchor="middle">Choose search words</text>
+<path d="M170 112V136" fill="none" stroke="#56594e" marker-end="url(#a)"/>
+<rect x="70" y="138" width="200" height="38" rx="6" fill="none" stroke="#242823"/>
+<text x="170.0" y="162.0" text-anchor="middle">Search names and text</text>
+<path d="M170 176V200" fill="none" stroke="#56594e" marker-end="url(#a)"/>
+<rect x="70" y="202" width="200" height="38" rx="6" fill="none" stroke="#242823"/>
+<text x="170.0" y="226.0" text-anchor="middle">Read the promising files</text>
+<path d="M170 240V264" fill="none" stroke="#56594e" marker-end="url(#a)"/>
+<rect x="70" y="266" width="200" height="38" rx="6" fill="none" stroke="#80442e"/>
+<text x="170.0" y="290.0" text-anchor="middle" fill="#80442e">Enough to answer?</text>
+<path d="M170 304V340" fill="none" stroke="#56594e" marker-end="url(#a)"/>
+<text x="180" y="326" text-anchor="start" font-size="12.5" fill="#56594e">yes</text>
+<rect x="70" y="342" width="200" height="38" rx="6" fill="none" stroke="#242823"/>
+<text x="170.0" y="366.0" text-anchor="middle">Answer</text>
+<path d="M270 285H310V93H272" fill="none" stroke="#56594e" marker-end="url(#a)"/>
+<text x="318" y="184" text-anchor="start" font-size="12.5" fill="#56594e">no,</text>
+<text x="318" y="200" text-anchor="start" font-size="12.5" fill="#56594e">other</text>
+<text x="318" y="216" text-anchor="start" font-size="12.5" fill="#56594e">words</text>
+</svg>
