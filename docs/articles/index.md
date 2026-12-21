@@ -1,8 +1,8 @@
 ---
 articles_index: true
 title: Articles
-description: "Articles by Stavros Kounis on how I set up, test and use the tools I work with."
-intro: How I set up, test and use the tools I work with.
+description: "Articles by Stavros Kounis on AI, architecture and software: what I tried, what worked, and what didn’t."
+intro: What I tried, what worked, and what didn’t.
 articles:
   - title: A memory I can’t always search
     subtitle: "Agentic search meets RAG: teaching Claude to find notes by meaning"
