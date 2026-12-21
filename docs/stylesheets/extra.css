@@ -57,6 +57,9 @@
 /* The line under a title */
 .md-typeset h1 + p, .md-post h2 + p { font: italic clamp(19.2px, 2.4vw, 23.2px)/1.45 Georgia, "Times New Roman", serif; }
 .md-typeset h1 + p { margin-bottom: clamp(32px, 4vw, 48px); }
+/* On the blog page, the page's own line is larger than the ones in the list */
+.md-content__inner > header h1 + p { font-size: clamp(22.4px, 3vw, 28px); text-wrap: balance; }
+.md-post h2 + p { font-size: clamp(17.6px, 1.8vw, 19.2px); }
 
 .md-typeset figure img { width: 400px; }
 /* Short names stay on one line. Long paths and commands belong in a block */
