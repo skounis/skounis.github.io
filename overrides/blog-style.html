@@ -8,19 +8,23 @@
   --rail:clamp(160px,21vw,304px); --edge:clamp(21.6px,6vw,88px);
 }
 /* The theme grows its text on very wide screens. The home page doesn't. */
-html { font-size:20px; }
+html { font-size:20px; scrollbar-gutter:auto; }
 @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
-body { font:16.64px/1.65 system-ui,sans-serif; }
+/* The theme thins the letters. The home page doesn't. */
+body { font:16.64px/1.65 system-ui,sans-serif; -webkit-font-smoothing:auto; -moz-osx-font-smoothing:auto; font-feature-settings:normal; }
+/* Short pages scroll too, like the home page, so the header doesn't shift when a scrollbar shows */
+body { min-height:calc(100vh + 1px); }
 .site-header,.md-main__inner,#contact { box-sizing:border-box; width:100%; max-width:1216px; margin-inline:auto; padding-inline:var(--edge); }
 
 /* Header, footer and Terminal button */
 .site-header { display:flex; align-items:baseline; justify-content:space-between; padding-block:23.2px; border:0; box-shadow:none; }
-.site-header .name { font:22.4px/1.65 Georgia,serif; letter-spacing:-.04em; white-space:nowrap; }
+.site-header .name { font:22.4px Georgia,serif; letter-spacing:-.04em; white-space:nowrap; }
 .site-header nav { display:flex; gap:22.4px; font-size:14.4px; }
 .site-header nav a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.25em; }
 .site-header nav a:hover { text-decoration-thickness:2px; }
 #contact { display:grid; grid-template-columns:var(--rail) minmax(0,1fr); align-items:baseline; margin-top:clamp(80px,10vw,144px); margin-bottom:40px; padding-bottom:48px; }
 #contact .meta,.md-typeset .meta { margin:0; font:normal 13.12px/1.65 Consolas,'Courier New',monospace; color:#56594e; }
+#contact .meta { padding-top:5.6px; }
 #contact div { display:flex; flex-wrap:wrap; gap:22.4px; }
 #contact a,.md-typeset a:not(.headerlink) { color:#80442e; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.25em; }
 #contact a:hover,.md-typeset a:not(.headerlink):hover { text-decoration-thickness:2px; }
@@ -97,5 +101,5 @@ body:has(.list-title) .md-sidebar--secondary { display:none; }
   .md-typeset table:not([class]) th { font-size:11.8px; }
   .md-content__inner > .highlight { margin-inline:0; }
 }
-@media(max-width:380px) { .site-header .name { font-size:20.8px; } .site-header nav { gap:16px; } }
+@media(max-width:350px) { .site-header .name { font-size:17.6px; } .site-header nav { gap:14px; } }
 </style>
