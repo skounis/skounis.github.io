@@ -115,9 +115,9 @@ Ten questions are still a small test, and Claude both wrote the second set and r
 
 ## What I didn’t expect
 
-**My first choice didn’t work.** I started with a tool that read an index created by another plugin. The plugin had changed its format, and the tool could no longer read it. I now prefer tools that own the data they depend on.
+**Finding a note is only half the job.** I asked about someone by first name. Semantic search put the right note at the top, though with a low score. Claude also looked through my email, found a more recent person with the same first name, and offered that one as the likely answer. The search had done its part; the mistake was in how Claude weighed the sources. So I gave it a rule: a match in my notes comes first, and matches from other sources are listed beside it.
 
-**Finding a note is only half the job.** I asked about someone by first name. The search put the right note at the top, although with a weak score. Claude also looked through my email, found a more recent person with the same first name, and presented that one as the likely answer. The search had worked and the answer was still wrong. I had to add a rule: a match in my notes comes first, and the others are listed beside it.
+That rule fits my setup, not every setup. My vault is where I keep what I mean to remember, so it gets the first word. Someone who lives in their inbox could reasonably decide the other way. How Claude weighs my notes against my mail and calendar is part of the larger story of setting it up as my assistant, the one I will tell in a separate article.
 
 **The index needs care.** Three days after the first full indexing, 28 notes had already changed and the search didn’t know. I still refresh it by hand. Automating that is my next step.
 
