@@ -6,3 +6,10 @@ docs_dir = "docs"
 
 [project.theme]
 custom_dir = "overrides"
+favicon = "favicon.svg"
+# System fonts, so that nothing loads from Google
+font = false
+features = ["content.code.copy", "toc.follow"]
+
+[[project.theme.palette]]
+scheme = "default"

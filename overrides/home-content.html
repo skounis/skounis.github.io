@@ -1,0 +1,20 @@
+<section class="hero"><p class="meta">Enterprise architect &amp; software engineer<br>Brussels, Belgium</p>
+<h1>
+{% for headline in page.meta.headlines %}
+  <span class="headline">
+    <span class="line"><span>{{ headline.first }}</span></span>
+    <span class="line"><span>{{ headline.second }} <em>{{ headline.emphasis }}</em></span></span>
+  </span>
+{% endfor %}
+</h1>
+<p class="intro">{% for phrase in page.meta.tagline %}<span>{{ phrase }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
+<p class="intro role-note">{{ page.meta.intro }}</p></section>
+<section id="projects" aria-labelledby="work-title"><h2 class="section-title" id="work-title">Selected work</h2>
+{% for project in page.meta.work %}
+<article class="entry"><p class="meta">{{ project.date_label }}</p><div>
+<h3>{{ project.title }}</h3>
+<p>{{ project.value }}</p>
+<p class="role-note">{{ project.role }}</p>
+</div></article>
+{% endfor %}
+</section>

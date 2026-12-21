@@ -1,4 +1,5 @@
 ---
+template: home.html
 home: true
 title: Enterprise architecture & transformation
 headlines:

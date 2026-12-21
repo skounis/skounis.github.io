@@ -1,0 +1,101 @@
+<style>
+/* Zensical's theme in the home page's colours and type. The home page never loads this. */
+[data-md-color-scheme=default] {
+  --md-default-bg-color:#f9f8f3; --md-default-bg-color--light:#f9f8f3; --md-default-fg-color:#242823; --md-default-fg-color--light:#56594e;
+  --md-typeset-color:#242823; --md-typeset-a-color:#80442e; --md-accent-fg-color:#80442e; --md-primary-fg-color:#80442e;
+  --md-code-bg-color:#f0efe9; --md-code-fg-color:#242823; --md-code-hl-string-color:#80442e; --md-code-hl-keyword-color:#242823; --md-code-hl-constant-color:#242823; --md-code-hl-name-color:#242823; --md-code-hl-function-color:#242823;
+  --md-text-font:system-ui; --md-code-font:Consolas,'Courier New';
+  --rail:clamp(160px,21vw,304px); --edge:clamp(21.6px,6vw,88px);
+}
+/* The theme grows its text on very wide screens. The home page doesn't. */
+html { font-size:20px; }
+@media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+body { font:16.64px/1.65 system-ui,sans-serif; }
+.site-header,.md-main__inner,#contact { box-sizing:border-box; width:100%; max-width:1216px; margin-inline:auto; padding-inline:var(--edge); }
+
+/* Header, footer and Terminal button */
+.site-header { display:flex; align-items:baseline; justify-content:space-between; padding-block:23.2px; border:0; box-shadow:none; }
+.site-header .name { font:22.4px/1.65 Georgia,serif; letter-spacing:-.04em; white-space:nowrap; }
+.site-header nav { display:flex; gap:22.4px; font-size:14.4px; }
+.site-header nav a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.25em; }
+.site-header nav a:hover { text-decoration-thickness:2px; }
+#contact { display:grid; grid-template-columns:var(--rail) minmax(0,1fr); align-items:baseline; margin-top:clamp(80px,10vw,144px); margin-bottom:40px; padding-bottom:48px; }
+#contact .meta,.md-typeset .meta { margin:0; font:normal 13.12px/1.65 Consolas,'Courier New',monospace; color:#56594e; }
+#contact div { display:flex; flex-wrap:wrap; gap:22.4px; }
+#contact a,.md-typeset a:not(.headerlink) { color:#80442e; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.25em; }
+#contact a:hover,.md-typeset a:not(.headerlink):hover { text-decoration-thickness:2px; }
+.terminal-launch { position:fixed; z-index:4; right:max(20px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); padding:10.4px 16px; border:0; border-radius:32px; background:#242823; color:#f9f8f3; font:14.4px/1.6 Consolas,monospace; cursor:pointer; }
+#shell { --gap:clamp(8px,2vw,32px); inset:var(--gap) var(--gap) auto; margin:0 auto; width:calc(100% - var(--gap) - var(--gap)); max-width:none; height:calc(100dvh - var(--gap) - max(72px,calc(env(safe-area-inset-bottom) + 56px))); max-height:none; padding:0; border:0; overflow:visible; background:transparent; }
+#shell::backdrop { background:rgb(24 28 24 / 50%); }
+.shell-window { position:absolute; inset:0; overflow:hidden; border-radius:12px; }
+.shell-window iframe { position:absolute; --gutter:clamp(8px,1.5vw,20px); inset:calc(0px - var(--gutter)) auto auto calc(0px - var(--gutter)); width:calc(100% + 2 * var(--gutter)); height:calc(100% + 2 * var(--gutter)); border:0; }
+
+/* Article */
+.md-main__inner { justify-content:space-between; height:auto; margin-top:clamp(40px,6vw,80px); }
+.md-content { flex:0 1 672px; }
+.md-content > .md-content__inner { margin:0 !important; padding:0; }
+.md-content__inner::before { display:none; }
+.md-typeset { font-size:17.6px; line-height:1.7; overflow-wrap:break-word; }
+.md-typeset p { margin:0 0 20px; }
+.md-typeset h1,.md-typeset h2 { font-family:Georgia,'Times New Roman',serif; font-weight:normal; color:inherit; text-wrap:balance; }
+.md-typeset h1 { margin:.35em 0 .4em; font-size:clamp(38.4px,6.5vw,67.2px); line-height:1.08; letter-spacing:-.055em; }
+.md-typeset h2 { margin:clamp(44px,6vw,64px) 0 12.8px; font-size:clamp(25.6px,3.2vw,34.4px); line-height:1.2; letter-spacing:-.035em; }
+.md-typeset :is(h1,h2,h3):target,.md-typeset :is(h2,h3) { scroll-margin-top:24px; }
+.md-typeset .subtitle { margin:0 0 clamp(40px,6vw,64px); font:italic clamp(19.2px,2.4vw,23.2px)/1.45 Georgia,'Times New Roman',serif; }
+[dir] .md-typeset blockquote { margin:32px 0; border-left:2px solid #80442e; color:inherit; font-family:Georgia,'Times New Roman',serif; font-style:italic; }
+.md-typeset sup { font-size:inherit; vertical-align:baseline; }
+.md-typeset figure { display:block; width:auto; max-width:none; margin:40px 0; }
+.md-typeset figure img { display:block; width:100%; max-width:400px; margin:0 auto; }
+.md-typeset figcaption { max-width:none; margin:12px 0 0; text-align:center; font:normal 13.12px/1.65 Consolas,'Courier New',monospace; color:#56594e; }
+.md-typeset pre > code { font-size:13.8px; line-height:1.6; }
+.md-typeset .md-code__button { color:#56594e; }
+.md-typeset .md-code__button:is(:hover,:focus) { color:#80442e; }
+.md-typeset :not(pre) > code { font-size:.86em; }
+.md-typeset .md-typeset__table { display:block; }
+.md-typeset table:not([class]) { display:table; width:100%; border:0; font-size:15.2px; line-height:1.45; background:none; }
+.md-typeset table:not([class]) :is(th,td) { min-width:0; padding:10.4px 14.4px 10.4px 0; border-top:0; border-bottom:1px solid rgb(36 40 35 / 18%); }
+.md-typeset table:not([class]) th { font:normal 13.12px/1.45 Consolas,'Courier New',monospace; color:#80442e; }
+.md-typeset table:not([class]) tr:hover { background:none; box-shadow:none; }
+
+/* The "Copied" message, above the Terminal button */
+.md-dialog { bottom:72px; }
+
+/* On this page */
+@media(min-width:60em) { .md-sidebar--secondary { padding-top:0; } .md-sidebar--secondary .md-nav__title { padding-top:0; } .md-sidebar--secondary .md-nav { margin-top:0; } }
+.md-sidebar--primary { display:none; }
+.md-sidebar--secondary .md-nav__title { font:normal 13.12px/1.65 Consolas,'Courier New',monospace; color:#80442e; }
+.md-sidebar--secondary .md-nav__link { font-size:14.4px; }
+@media(max-width:59.98em) {
+  /* The theme folds it into a button. Keep that clear of the Terminal button */
+  .md-sidebar--secondary { right:auto; left:20px; bottom:16px; }
+  .md-sidebar--secondary .md-sidebar__inner { right:auto; left:0; }
+  .md-sidebar--secondary .md-sidebar-button__wrapper { text-align:left; }
+  .md-sidebar--secondary .md-sidebar-button { padding:10.4px 16px; border:1px solid rgb(36 40 35 / 25%); font:14.4px/1.6 Consolas,monospace; }
+  .md-sidebar--secondary .md-sidebar-button::before { content:"On this page"; }
+  .md-sidebar--secondary .md-sidebar-button::after { display:none; }
+}
+
+/* List of articles */
+body:has(.list-title) .md-content { flex-basis:100%; }
+body:has(.list-title) .md-sidebar--secondary { display:none; }
+.md-typeset .list-title { margin:clamp(24px,3vw,48px) 0 .45em; font-size:clamp(51.2px,7.6vw,105.6px); letter-spacing:-.065em; }
+.md-typeset .list-intro { margin:0 0 clamp(64px,7vw,96px) var(--rail); }
+.entry { display:grid; grid-template-columns:var(--rail) minmax(0,1fr); }
+.entry + .entry { margin-top:clamp(48px,6.5vw,92px); }
+.md-typeset .entry .meta { padding-top:5.6px; }
+.md-typeset .entry h2 { margin:0; font-size:clamp(28.8px,3.4vw,48px); line-height:1.12; letter-spacing:-.045em; }
+.md-typeset .entry h2 a { color:inherit; text-decoration:none; }
+.md-typeset .entry h2 a:hover { color:#80442e; text-decoration:underline; text-decoration-thickness:1px; }
+.md-typeset .entry .summary { margin:21.6px 0 0; font:italic 16.64px/1.65 Georgia,serif; }
+
+@media(max-width:640px) {
+  #contact,.entry { grid-template-columns:1fr; gap:7.2px; }
+  .md-typeset { font-size:16.8px; }
+  .md-typeset .list-intro { margin-left:0; }
+  .md-typeset table:not([class]) { font-size:13.8px; }
+  .md-typeset table:not([class]) :is(th,td) { padding-right:8.8px; }
+  .md-typeset table:not([class]) th { font-size:11.8px; }
+  .md-content__inner > .highlight { margin-inline:0; }
+}
+@media(max-width:380px) { .site-header .name { font-size:20.8px; } .site-header nav { gap:16px; } }
+</style>
