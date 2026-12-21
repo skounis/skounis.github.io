@@ -3,7 +3,7 @@
 [data-md-color-scheme=default] {
   --md-default-bg-color:#f9f8f3; --md-default-bg-color--light:#f9f8f3; --md-default-fg-color:#242823; --md-default-fg-color--light:#56594e;
   --md-typeset-color:#242823; --md-typeset-a-color:#80442e; --md-accent-fg-color:#80442e; --md-primary-fg-color:#80442e;
-  --md-typeset-mark-color:rgb(128 68 46 / 18%); --md-code-bg-color:#f0efe9; --md-code-fg-color:#242823; --md-code-hl-string-color:#80442e; --md-code-hl-keyword-color:#242823; --md-code-hl-constant-color:#242823; --md-code-hl-name-color:#242823; --md-code-hl-function-color:#242823;
+  --md-code-hl-color:#80442e; --md-code-hl-color--light:rgb(128 68 46 / 12%); --md-typeset-mark-color:rgb(128 68 46 / 18%); --md-code-bg-color:#f0efe9; --md-code-fg-color:#242823; --md-code-hl-string-color:#80442e; --md-code-hl-keyword-color:#242823; --md-code-hl-constant-color:#242823; --md-code-hl-name-color:#242823; --md-code-hl-function-color:#242823;
   --md-text-font:system-ui; --md-code-font:Consolas,'Courier New';
   --rail:clamp(160px,21vw,304px); --edge:clamp(21.6px,6vw,88px);
 }
@@ -70,6 +70,7 @@ html .md-footer-meta.md-typeset a.md-social__link { color:#80442e; }
 .md-typeset figcaption { max-width:none; margin:12px 0 0; text-align:center; font:normal 13.12px/1.65 Consolas,'Courier New',monospace; color:#56594e; }
 .md-typeset pre > code { font-size:13.8px; line-height:1.6; }
 [dir] .md-typeset .md-code__nav { right:0; padding-right:8px; background-color:#f0efe9; } /* Solid, so long lines pass behind the copy icon */
+.md-typeset .highlight span.filename { font:normal 13.12px/1.65 Consolas,'Courier New',monospace; color:#80442e; }
 .md-typeset .md-code__button { color:#56594e; }
 .md-typeset .md-code__button:is(:hover,:focus) { color:#80442e; }
 /* Short names stay on one line. Long paths and commands belong in a block */

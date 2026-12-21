@@ -130,9 +130,86 @@ cd obsidian-rag-for-claude
 ./install.sh
 ```
 
-**2. Tell it where your notes are.** Open `vault-search.env` in a text editor. Put the path to your vault in `OBSIDIAN_RAG_VAULT` and your key in `OPENAI_API_KEY`.
+It downloads what it needs, all inside this folder. When it works, it ends with these two lines:
 
-**3. Choose what to leave out.** `config.toml` lists the folders that won’t be indexed. Do this before the next step, because indexing sends the text to OpenAI.
+```text
+Created vault-search.env: edit it to set the vault path and API key.
+Installed: obsidian-notes-rag 1.4.3
+```
+
+**2. Tell it where your notes are.** Stay in the same folder and open the settings file the installer just made:
+
+```bash
+open -e vault-search.env
+```
+
+This is the whole file. You only change the two highlighted lines:
+
+```bash title="vault-search.env" hl_lines="8 14"
+# Copy to vault-search.env (install.sh does this) and fill in.
+# vault-search.env is git-ignored and readable only by you (chmod 600).
+
+# Embedding provider: openai (default), ollama or lmstudio
+OBSIDIAN_RAG_PROVIDER=openai
+
+# Absolute path to the vault (quotes needed if it has spaces)
+OBSIDIAN_RAG_VAULT="/path/to/your/Obsidian Vault"
+
+# Index location. Leave unset to use ./index inside this folder.
+# OBSIDIAN_RAG_DATA=
+
+# OpenAI API key (create one with a low monthly budget limit)
+OPENAI_API_KEY=
+```
+
+Put the path to your vault between the quotes, and your key right after the equals sign, without a space. The two lines then look like this:
+
+```bash
+OBSIDIAN_RAG_VAULT="/Users/YOUR_USER/Documents/My Vault"
+OPENAI_API_KEY=your-key-goes-here
+```
+
+Save and close the file.
+
+**3. Choose what to leave out.** Do this before you build the index, because indexing sends the text of your notes to OpenAI. The folders to skip are in a second file:
+
+```bash
+open -e config.toml
+```
+
+The highlighted lines are the list. The `copilot` folder is only an example:
+
+```toml title="config.toml" hl_lines="12-16"
+# obsidian-notes-rag settings that can't be set with environment variables.
+# No secrets here: the vault path, provider and API key live in vault-search.env.
+# The tool reads this file from its platform config dir; on macOS:
+#   ~/Library/Application Support/obsidian-notes-rag/config.toml -> symlink to this file
+
+[indexer]
+# Folders to leave out of the index (in addition to .obsidian, .trash, attachments).
+# "copilot/" is an example: replace it with your own folders, then run
+# ./run.sh index --clear
+# Python 3.12 path matching is not recursive, so list one pattern per depth.
+extra_exclude_patterns = [
+    "copilot/*",
+    "copilot/*/*",
+    "copilot/*/*/*",
+    "copilot/*/*/*/*",
+    "copilot/*/*/*/*/*",
+]
+```
+
+Each line covers one more level of subfolders. To leave out a folder called `Private` with two levels of subfolders inside it, the list becomes:
+
+```toml
+extra_exclude_patterns = [
+    "Private/*",
+    "Private/*/*",
+    "Private/*/*/*",
+]
+```
+
+If there is nothing to leave out, keep the file as it is.
 
 **4. Build the index and try it.** For my 1,800 notes this took half an hour. Search for something you remember only vaguely:
 
@@ -147,9 +224,9 @@ cd obsidian-rag-for-claude
 ~/Library/Application Support/Claude/claude_desktop_config.json
 ```
 
-Add this, with your own user name in the path. If the file already has an `mcpServers` part, add only the `vault-search` entry to it.
+Add this, with your own user name in the highlighted line. If the file already has an `mcpServers` part, add only the `vault-search` entry to it.
 
-```json
+```json title="claude_desktop_config.json" hl_lines="4"
 {
   "mcpServers": {
     "vault-search": {
