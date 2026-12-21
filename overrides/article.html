@@ -1,6 +1,35 @@
+{% set sections = page.toc %}
+{% macro section_links() %}
+<ul>{% for item in sections %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+{% endmacro %}
+<div class="article-layout">
 <article class="prose article">
 <p class="meta"><time datetime="{{ page.meta.date }}">{{ page.meta.date_label }}</time></p>
 <h1>{{ page.meta.title }}</h1>
 <p class="subtitle">{{ page.meta.subtitle }}</p>
+{% if sections %}
+<details class="toc toc-inline"><summary>On this page</summary>{{ section_links() }}</details>
+{% endif %}
 {{ page.content | safe }}
 </article>
+{% if sections %}
+<aside><nav class="toc toc-side" aria-labelledby="toc-title"><p id="toc-title">On this page</p>{{ section_links() }}</nav></aside>
+<script>
+(() => {
+  // Mark the section being read
+  const links = [...document.querySelectorAll('.toc-side a')];
+  const targets = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+  function mark() {
+    const end = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    let current = -1;
+    targets.forEach((target, i) => { if (target && target.getBoundingClientRect().top <= window.innerHeight * .3) current = i; });
+    if (end) current = links.length - 1;
+    links.forEach((link, i) => i === current ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
+})();
+</script>
+{% endif %}
+</div>
