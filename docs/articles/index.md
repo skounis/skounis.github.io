@@ -1,8 +1,8 @@
 ---
 articles_index: true
 title: Articles
-description: "Articles by Stavros Kounis on AI, architecture and software: what I tried, what worked, and what didn’t."
-intro: What I tried, what worked, and what didn’t.
+description: "Articles by Stavros Kounis on architecture, AI and software, and on what happens between the plan and the working result."
+intro: What happens between the drawing and the building.
 articles:
   - title: A memory I can’t always search
     subtitle: "Agentic search meets RAG: teaching Claude to find notes by meaning"
