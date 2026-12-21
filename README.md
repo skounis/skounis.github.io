@@ -9,8 +9,8 @@ The source of [koun.is](https://koun.is/), built with [Zensical](https://zensica
 | `docs/.well-known/`, `docs/schemas/` | Files that other apps use. Never change their addresses |
 | `scripts/publish_article.py` | Builds an article from its Obsidian note |
 | `overrides/home.html`, `home-content.html` | The home page's own template. It doesn't use Zensical's theme |
-| `overrides/main.html`, `blog-style.html` | Every other page: Zensical's theme, with the home page's header, footer and look |
-| `overrides/chrome.html` | The footer and terminal, shared by both |
+| `overrides/main.html`, `blog-style.html` | Every other page: Zensical's own theme, including header, search and footer, styled to match the home page. Its menu and footer links are in `zensical.toml` |
+| `overrides/terminal.html`, `terminal.js` | The Terminal button, shared by both |
 | `zensical.toml` | Site settings |
 
 ## Build it locally

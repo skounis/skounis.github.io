@@ -3,13 +3,40 @@ site_name = "Stavros Kounis"
 site_url = "https://koun.is/"
 site_description = "Stavros Kounis, enterprise architect in Brussels. Delivering cross-border public systems and turning enterprise strategy into reality."
 docs_dir = "docs"
+copyright = "Brussels, Belgium"
+
+# The menu of every page except the home page, which has its own
+nav = [
+  { "Work" = "/#projects" },
+  { "Blog" = "blog/index.md" },
+  { "Contact" = "/#contact" },
+]
 
 [project.theme]
 custom_dir = "overrides"
 favicon = "favicon.svg"
 # System fonts, so that nothing loads from Google
 font = false
-features = ["content.code.copy", "toc.follow"]
+features = ["content.code.copy", "navigation.tabs", "navigation.tabs.sticky", "search.highlight", "toc.follow"]
 
 [[project.theme.palette]]
 scheme = "default"
+
+[project.extra]
+homepage = "/"
+generator = false
+
+[[project.extra.social]]
+icon = "fontawesome/solid/envelope"
+link = "mailto:hello@koun.is"
+name = "hello@koun.is"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/stavroskounis/"
+name = "LinkedIn"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/skounis"
+name = "GitHub"

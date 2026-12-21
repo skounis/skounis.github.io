@@ -1,12 +1,12 @@
-{# Every page except the home page: Zensical's theme, with the home page's header, footer and look #}
+{# Every page except the home page: Zensical's own theme, styled to match the home page #}
 {% extends "base.html" %}
-{% block htmltitle %}<title>{{ config.site_name }} | {{ (page.title if page else "") or "Page not found" }}</title>{% endblock %}
+{% block htmltitle %}<title>{{ config.site_name }} | {{ ((page.meta.title if page.meta else "") or page.title if page else "") or "Page not found" }}</title>{% endblock %}
 {% block extrahead %}
 {% set meta = page.meta if page and page.meta else {} %}
 {% set description = meta.description or config.site_description %}
 {% if page and page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
 <meta property="og:type" content="{% if meta.article %}article{% else %}website{% endif %}">
-<meta property="og:title" content="{{ config.site_name }} | {{ ((page.title if page else "") or "Page not found") | e }}">
+<meta property="og:title" content="{{ config.site_name }} | {{ (((page.meta.title if page.meta else "") or page.title if page else "") or "Page not found") | e }}">
 <meta property="og:description" content="{{ description | e }}">
 <meta property="og:image" content="https://koun.is/share.png">
 <meta property="og:image:width" content="1200">
@@ -14,11 +14,6 @@
 <meta property="og:image:alt" content="Stavros Kounis. Public systems that work across borders. Enterprise transformations that deliver the strategy.">
 <meta name="twitter:card" content="summary_large_image">
 {% include "blog-style.html" %}
-{% endblock %}
-{% block header %}
-{% set root = base_url ~ "/" if base_url != "/" else "/" %}
-{% set meta = page.meta if page and page.meta else {} %}
-<header class="site-header" data-md-component="header"><a class="name" href="{{ root }}">Stavros Kounis</a><nav aria-label="Main"><a href="{{ root }}#projects">Work</a><a href="{{ root }}blog/"{% if meta.articles_index %} aria-current="page"{% endif %}>Blog</a><a href="#contact">Contact</a></nav></header>
 {% endblock %}
 {% block content %}
 {% if page.meta.article %}
@@ -39,4 +34,10 @@
 {{ page.content }}
 {% endif %}
 {% endblock %}
-{% block footer %}{% include "chrome.html" %}{% endblock %}
+{% block footer %}
+{{ super() }}
+{% include "terminal.html" %}
+<script>
+{% include "terminal.js" %}
+</script>
+{% endblock %}
