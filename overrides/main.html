@@ -100,13 +100,15 @@ h1 { display:grid; gap:.55em; font-size:min(7.6vw,6.6rem,9.2cqi); line-height:1.
 .prose h1 { display:block; font-size:clamp(2rem,5vw,4rem); }
 .prose img { max-width:100%; }
 .prose pre { overflow:auto; }
-</style>{% if meta.article %}{% include "article-style.html" %}{% endif %}</head><body>
+</style>{% if meta.article or meta.articles_index %}{% include "article-style.html" %}{% endif %}</head><body>
 <header><a class="name" href="{% if meta.home %}#top{% else %}{{ root }}{% endif %}">Stavros Kounis</a><nav aria-label="Main"><a href="{% if not meta.home %}{{ root }}{% endif %}#projects">Work</a><a href="#contact">Contact</a></nav></header>
 <main id="top">
 {% if meta.home %}
   {% include "home.html" %}
 {% elif not page.canonical_url %}
   <article class="prose"><h1>Page not found</h1><a href="/">Return home</a></article>
+{% elif meta.articles_index %}
+  {% include "articles.html" %}
 {% elif meta.article %}
   {% include "article.html" %}
 {% else %}

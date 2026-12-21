@@ -5,7 +5,7 @@ The source of [koun.is](https://koun.is/), built with [Zensical](https://zensica
 | Path | What it is |
 | --- | --- |
 | `docs/index.md` | Home page text |
-| `docs/articles/` | One folder per article. Start from the settings at the top of an existing one |
+| `docs/articles/` | One folder per article. Start from the settings at the top of an existing one, then add the article to the list in `docs/articles/index.md` |
 | `docs/.well-known/`, `docs/schemas/` | Files that other apps use. Never change their addresses |
 | `overrides/` | Page templates and styles |
 | `zensical.toml` | Site settings |
