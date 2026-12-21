@@ -18,7 +18,7 @@ uv pip install -r requirements.txt
 .venv/bin/zensical serve
 ```
 
-The home page doesn't link to the articles, on purpose. Article styles live in `overrides/article-style.html` and load only on article pages.
+The menu shows Articles on every page except the home page, on purpose. Article styles live in `overrides/article-style.html` and load only on article pages.
 
 Merging to `master` publishes the site through GitHub Actions.
 
