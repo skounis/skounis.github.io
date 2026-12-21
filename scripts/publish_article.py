@@ -83,6 +83,10 @@ def build(note):
                           (r"[\w.+-]+@[\w-]+\.\w+", "an email address"), (r"\bsk-\w{8,}", "an API key")):
         if re.search(pattern, body):
             stop("the public part contains " + what)
+    prose = re.sub(r"^```.*?^```", "", body, flags=re.S | re.M)
+    for code in re.findall(r"`([^`\n]+)`", prose):
+        if len(code) > 30:
+            stop(f"this inline code is too long to read in a sentence, give it its own block: {code}")
 
     day = meta["published"]
     page = f"""---

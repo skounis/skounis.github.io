@@ -141,7 +141,13 @@ cd obsidian-rag-for-claude
 ./run.sh search "what did I think about learning to draw"
 ```
 
-**5. Connect Claude.** Quit the Claude app completely, because it rewrites its settings while it runs. Then open `~/Library/Application Support/Claude/claude_desktop_config.json` and add this, with your own user name in the path. If the file already has an `mcpServers` part, add only the `vault-search` entry to it.
+**5. Connect Claude.** Quit the Claude app completely, because it rewrites its settings while it runs. Then open its settings file:
+
+```text
+~/Library/Application Support/Claude/claude_desktop_config.json
+```
+
+Add this, with your own user name in the path. If the file already has an `mcpServers` part, add only the `vault-search` entry to it.
 
 ```json
 {

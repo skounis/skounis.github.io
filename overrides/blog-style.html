@@ -52,9 +52,11 @@ body { min-height:calc(100vh + 1px); }
 .md-typeset figure img { display:block; width:100%; max-width:400px; margin:0 auto; }
 .md-typeset figcaption { max-width:none; margin:12px 0 0; text-align:center; font:normal 13.12px/1.65 Consolas,'Courier New',monospace; color:#56594e; }
 .md-typeset pre > code { font-size:13.8px; line-height:1.6; }
+[dir] .md-typeset .md-code__nav { right:0; padding-right:8px; background-color:#f0efe9; } /* Solid, so long lines pass behind the copy icon */
 .md-typeset .md-code__button { color:#56594e; }
 .md-typeset .md-code__button:is(:hover,:focus) { color:#80442e; }
-.md-typeset :not(pre) > code { font-size:.86em; }
+/* Short names stay on one line. Long paths and commands belong in a block */
+.md-typeset :not(pre) > code { font-size:.86em; white-space:nowrap; }
 .md-typeset .md-typeset__table { display:block; }
 .md-typeset table:not([class]) { display:table; width:100%; border:0; font-size:15.2px; line-height:1.45; background:none; }
 .md-typeset table:not([class]) :is(th,td) { min-width:0; padding:10.4px 14.4px 10.4px 0; border-top:0; border-bottom:1px solid rgb(36 40 35 / 18%); }
