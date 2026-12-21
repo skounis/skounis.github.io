@@ -17,26 +17,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r conventional/requirements.txt
-      - name: Build legacy paths
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
-      - name: Build portfolio
-        working-directory: conventional
+      - run: python -m pip install -r requirements.txt
+      - name: Build site
         run: |
           zensical build --clean
+          mkdir -p site/.well-known
+          cp docs/.well-known/did.json site/.well-known/did.json
           test -s site/index.html
           test -s site/share.png
           test -s site/favicon.svg
-      - name: Combine published files
-        run: |
-          rsync -r --exclude=/conventional/ _site/ _publish/
-          rsync -r conventional/site/ _publish/
+          test -s site/schemas/DGC.Core.Types.schema.json
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _publish
+          path: site
 
   deploy:
     if: github.ref == 'refs/heads/master'

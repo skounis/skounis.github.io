@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>Faceted terminal chevron</title>
-  <defs><linearGradient id="split"><stop offset="40%" stop-color="#80442e"/><stop offset="40%" stop-color="#242823"/></linearGradient></defs>
-  <rect width="64" height="64" rx="12" fill="url(#split)"/>
-  <path fill="#f9f8f3" d="M13 25 43 9h12L26 32l29 23H42L13 39Z"/>
-</svg>
