@@ -124,8 +124,9 @@ These are the steps I would give a friend. They are for a Mac, because that is w
 **1. Get the app.** In the terminal:
 
 ```bash
-git clone https://github.com/skounis/obsidian-rag-for-claude.git ~/Apps/obsidian-rag-for-claude
-cd ~/Apps/obsidian-rag-for-claude
+mkdir -p ~/Apps && cd ~/Apps
+git clone https://github.com/skounis/obsidian-rag-for-claude.git
+cd obsidian-rag-for-claude
 ./install.sh
 ```
 

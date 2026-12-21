@@ -10,6 +10,14 @@
 .article code { font:.9em Consolas,'Courier New',monospace; }
 .article pre { margin:1.25rem 0 1.75rem; padding:1rem 1.15rem; border:1px solid rgb(36 40 35 / 18%); border-radius:6px; background:rgb(36 40 35 / 4%); font-size:.86rem; line-height:1.6; overflow-x:auto; overflow-wrap:normal; }
 .article pre code { font-size:1em; }
+/* Zensical marks up the code. These are its colours and the copy button */
+.article .highlight { position:relative; }
+.article .highlight :is(.s1,.s2) { color:var(--accent); }
+.article .highlight :is(.c1,.cm) { color:#56594e; font-style:italic; }
+.copy { position:absolute; top:.5rem; right:.5rem; display:grid; place-items:center; width:2.1rem; height:2.1rem; padding:0; border:0; border-radius:4px; background:#f0efe9; color:#56594e; cursor:pointer; }
+.copy:hover,.copy.copied { color:var(--accent); }
+.copy:focus-visible { outline:2px solid currentColor; }
+.copy svg { width:1.05rem; height:1.05rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 /* Keep 1st, 2nd on the text line */
 .article sup { font-size:inherit; vertical-align:baseline; }
 .article figure { margin:2.5rem 0; }
