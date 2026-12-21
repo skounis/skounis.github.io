@@ -64,3 +64,9 @@
 .md-typeset figure img { width: 400px; }
 /* Short names stay on one line. Long paths and commands belong in a block */
 .md-typeset :not(pre) > code { white-space: nowrap; }
+
+/* The blog page hides its empty sidebars: the title starts at the left edge, and the rest is indented, as on the home page */
+.md-sidebar--primary[hidden] ~ .md-content .md-post--excerpt { max-width: 640px; }
+@media (min-width: 641px) {
+  .md-sidebar--primary[hidden] ~ .md-content :is(header h1 + p, .md-post--excerpt) { margin-left: clamp(160px, 21vw, 304px); }
+}
