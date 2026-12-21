@@ -6,11 +6,9 @@ docs_dir = "docs"
 copyright = "Brussels, Belgium"
 extra_css = ["stylesheets/extra.css"]
 
-# The menu of every page except the home page, which has its own
+# The menu of every page except the home page, which has its own with Work and Contact
 nav = [
-  { "Work" = "/#projects" },
   { "Blog" = "blog/index.md" },
-  { "Contact" = "/#contact" },
 ]
 
 [project.theme]
