@@ -1,0 +1,41 @@
+/* Colours and fonts of the home page, on Zensical's own layout. The home page never loads this. */
+:root { --md-text-font: system-ui; --md-code-font: Consolas, "Courier New"; }
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f9f8f3;
+  --md-default-bg-color--light: rgb(249 248 243 / 80%);
+  --md-default-fg-color: #242823;
+  --md-default-fg-color--light: #56594e;
+  --md-default-fg-color--lighter: rgb(36 40 35 / 22%);
+  --md-default-fg-color--lightest: rgb(36 40 35 / 8%);
+  --md-typeset-color: #242823;
+  --md-typeset-a-color: #80442e;
+  --md-accent-fg-color: #80442e;
+  --md-accent-fg-color--transparent: rgb(128 68 46 / 10%);
+  --md-primary-fg-color: #80442e;
+  --md-typeset-mark-color: rgb(128 68 46 / 18%);
+  --md-code-bg-color: #f0efe9;
+  --md-code-fg-color: #242823;
+  --md-code-hl-color: #80442e;
+  --md-code-hl-color--light: rgb(128 68 46 / 12%);
+  --md-code-hl-string-color: #80442e;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #d99a80;
+  --md-accent-fg-color: #d99a80;
+  --md-accent-fg-color--transparent: rgb(217 154 128 / 10%);
+  --md-primary-fg-color: #d99a80;
+  --md-typeset-mark-color: rgb(217 154 128 / 28%);
+  --md-code-hl-color: #d99a80;
+  --md-code-hl-color--light: rgb(217 154 128 / 16%);
+}
+
+.md-header__topic:first-child, .md-typeset h1, .md-typeset h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+}
+.md-typeset h1 { color: inherit; }
+.md-typeset figure img { width: 400px; }
+/* Short names stay on one line. Long paths and commands belong in a block */
+.md-typeset :not(pre) > code { white-space: nowrap; }

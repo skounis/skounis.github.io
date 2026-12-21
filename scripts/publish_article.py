@@ -15,16 +15,11 @@ from pathlib import Path
 
 import yaml
 
-BLOG = Path(__file__).resolve().parent.parent / "docs" / "blog"
-MONTHS = "January February March April May June July August September October November December".split()
+POSTS = Path(__file__).resolve().parent.parent / "docs" / "blog" / "posts"
 
 
 def stop(message):
     sys.exit(f"Stopped, nothing written: {message}")
-
-
-def label(day):
-    return f"{day.day} {MONTHS[day.month - 1]} {day.year}"
 
 
 def quoted(text):
@@ -34,8 +29,8 @@ def quoted(text):
 def curly(text):
     """Curly quotes in the prose. Code and links keep straight ones."""
     out = []
-    for part in re.split(r"(```.*?```|`[^`\n]*`|\]\([^)]*\)|<figure>.*?</figure>)", text, flags=re.S):
-        if not part.startswith(("`", "](", "<figure>")):
+    for part in re.split(r"(```.*?```|`[^`\n]*`|\]\([^)]*\)|<figure.*?</figure>)", text, flags=re.S):
+        if not part.startswith(("`", "](", "<figure")):
             part = re.sub(r"(?<=\w)'(?=\w)", "’", part)
             part = re.sub(r'(^|[\s(\[>*])"(?=\S)', r"\1“", part, flags=re.M).replace('"', "”")
         out.append(part)
@@ -73,8 +68,8 @@ def build(note):
             stop(f"picture not found: {slug}/{name}")
         files[name] = picture.read_bytes()
         version = hashlib.sha256(files[name]).hexdigest()[:8]
-        return (f'<figure><img src="{name}?v={version}" alt="{html.escape(alt)}" loading="lazy">'
-                f"<figcaption>{html.escape(caption)}</figcaption></figure>")
+        return (f'<figure markdown="span">\n  ![{alt}]({slug}/{name}?v={version})\n'
+                f"  <figcaption>{html.escape(caption)}</figcaption>\n</figure>")
 
     body = re.sub(r"```mermaid\n(?:(?!```).)*```\s*%% figure:(.*?)%%", figure, body, flags=re.S)
     for pattern, what in ((r"```mermaid", "a diagram without a figure comment"), (r"\[\[", "a link to a private note"),
@@ -88,32 +83,27 @@ def build(note):
         if len(code) > 30:
             stop(f"this inline code is too long to read in a sentence, give it its own block: {code}")
 
-    day = meta["published"]
+    # The blog page shows the text above "more"
+    first, _, rest = curly(body).partition("\n\n")
     page = f"""---
-article: true
-title: {quoted(curly(meta['title']))}
-subtitle: {quoted(meta['subtitle'])}
+date: {meta['published']}
+slug: {slug}
 description: {quoted(curly(meta['description']))}
-date: {day}
-date_label: {label(day)}
 ---
 
-{curly(body)}
+# {curly(meta['title'])}
+
+*{curly(meta['subtitle'])}*
+
+{first}
+
+<!-- more -->
+
+{rest}
 """
-    files["index.md"] = page.encode("utf-8")
-    return slug, files
-
-
-def blog_list(slug, page):
-    """The list on the blog page, newest first, built from the articles."""
-    pages = {p.parent.name: p.read_text(encoding="utf-8") for p in BLOG.glob("*/index.md")}
-    pages[slug] = page
-    items = sorted(((name, yaml.safe_load(t.split("---\n")[1])) for name, t in pages.items()),
-                   key=lambda i: str(i[1]["date"]), reverse=True)
-    rows = "".join(f"  - title: {quoted(m['title'])}\n    subtitle: {quoted(m['subtitle'])}\n    date: {m['date']}\n"
-                   f"    date_label: {m['date_label']}\n    path: {name}/\n" for name, m in items)
-    current = (BLOG / "index.md").read_text(encoding="utf-8")
-    return re.sub(r"articles:\n.*?(?=---\n)", lambda _: "articles:\n" + rows, current, flags=re.S)
+    out = {f"{slug}/{name}": data for name, data in files.items()}
+    out[f"{slug}.md"] = page.encode("utf-8")
+    return out
 
 
 def main():
@@ -122,15 +112,13 @@ def main():
     args = [a for a in args if a != "--check"]
     if len(args) != 1:
         sys.exit(__doc__)
-    slug, files = build(Path(args[0]).expanduser())
-    targets = {BLOG / slug / name: data for name, data in files.items()}
-    targets[BLOG / "index.md"] = blog_list(slug, files["index.md"].decode("utf-8")).encode("utf-8")
+    targets = {POSTS / name: data for name, data in build(Path(args[0]).expanduser()).items()}
     changed = [p for p, data in targets.items() if not p.is_file() or p.read_bytes() != data]
     if not changed:
         print("In sync: the site matches the note.")
         return
     for path in changed:
-        print(("Differs: " if check else "Wrote: ") + str(path.relative_to(BLOG.parent.parent)))
+        print(("Differs: " if check else "Wrote: ") + str(path.relative_to(POSTS.parents[2])))
         if not check:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(targets[path])

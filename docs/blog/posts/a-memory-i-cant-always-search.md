@@ -1,13 +1,16 @@
 ---
-article: true
-title: "A memory I can’t always search"
-subtitle: "Agentic search meets RAG: teaching Claude to find notes by meaning"
-description: "I keep years of notes and forget the words I used. How I gave Claude a second way to search my Obsidian vault, by meaning, and what two small tests showed."
 date: 2026-12-21
-date_label: 21 December 2026
+slug: a-memory-i-cant-always-search
+description: "I keep years of notes and forget the words I used. How I gave Claude a second way to search my Obsidian vault, by meaning, and what two small tests showed."
 ---
 
+# A memory I can’t always search
+
+*Agentic search meets RAG: teaching Claude to find notes by meaning*
+
 I keep a journal. Every morning I open a new page and write down what I need to do. During the day I add what I actually did, a link worth keeping, a thought that has nothing to do with anything else. Some entries are careful. Most are a few words typed between two meetings.
+
+<!-- more -->
 
 I have done this for more than two years, in an Obsidian vault that also holds my notes, my drafts and my half-formed ideas. My information lives in other places too: Gmail, Google Docs, OneDrive. But the vault is the one I tend on purpose. Page by page, and without really planning it, I had built myself a memory.
 
@@ -29,7 +32,10 @@ That piece is retrieval-augmented generation, or RAG: a search that works on mea
 
 Out of the box, Claude Code keeps no index of my notes. It works the way I would at a terminal. I ask which embedding tool I chose, and it turns the question into words worth trying: “embedding”, “vector”, perhaps “decision”. It searches file names and text for them, opens the notes that look promising, and reads. If the answer isn’t there, it picks other words and goes round again.
 
-<figure><img src="how-claude-searches.svg?v=1be5691c" alt="Claude chooses search words, searches names and text, and reads the promising files. If that is not enough it tries other words. Otherwise it answers." loading="lazy"><figcaption>How Claude looks for a file</figcaption></figure>
+<figure markdown="span">
+  ![Claude chooses search words, searches names and text, and reads the promising files. If that is not enough it tries other words. Otherwise it answers.](a-memory-i-cant-always-search/how-claude-searches.svg?v=1be5691c)
+  <figcaption>How Claude looks for a file</figcaption>
+</figure>
 
 This is called agentic search, because the model decides each next step.
 
@@ -55,7 +61,10 @@ When I ask a question, the question becomes numbers too, and the program returns
 
 What makes it fit with Claude is that I didn’t build a separate chatbot. I gave Claude one more tool. It connects through the [Model Context Protocol](https://modelcontextprotocol.io), or MCP, a standard way for an AI app to use outside programs. Claude decides when to search by meaning, when to search by word, and when to do both.
 
-<figure><img src="two-ways-to-search.svg?v=c3bf288d" alt="Claude sends exact words and names to keyword search, which reads the Markdown notes. It sends meaning and topics to semantic search, which reads a local index built from the same notes. Both return results to Claude, which answers and cites the notes." loading="lazy"><figcaption>Two ways to search, and Claude chooses</figcaption></figure>
+<figure markdown="span">
+  ![Claude sends exact words and names to keyword search, which reads the Markdown notes. It sends meaning and topics to semantic search, which reads a local index built from the same notes. Both return results to Claude, which answers and cites the notes.](a-memory-i-cant-always-search/two-ways-to-search.svg?v=c3bf288d)
+  <figcaption>Two ways to search, and Claude chooses</figcaption>
+</figure>
 
 The two are good at different things:
 
