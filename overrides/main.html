@@ -10,7 +10,7 @@
 {% if page.canonical_url %}
 <link rel="canonical" href="{{ page.canonical_url }}">
 {% endif %}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if meta.article %}article{% else %}website{% endif %}">
 {% if page.canonical_url %}
 <meta property="og:url" content="{{ page.canonical_url }}">
 {% endif %}
@@ -100,13 +100,15 @@ h1 { display:grid; gap:.55em; font-size:min(7.6vw,6.6rem,9.2cqi); line-height:1.
 .prose h1 { display:block; font-size:clamp(2rem,5vw,4rem); }
 .prose img { max-width:100%; }
 .prose pre { overflow:auto; }
-</style></head><body>
+</style>{% if meta.article %}{% include "article-style.html" %}{% endif %}</head><body>
 <header><a class="name" href="{% if meta.home %}#top{% else %}{{ root }}{% endif %}">Stavros Kounis</a><nav aria-label="Main"><a href="{% if not meta.home %}{{ root }}{% endif %}#projects">Work</a><a href="#contact">Contact</a></nav></header>
 <main id="top">
 {% if meta.home %}
   {% include "home.html" %}
 {% elif not page.canonical_url %}
   <article class="prose"><h1>Page not found</h1><a href="/">Return home</a></article>
+{% elif meta.article %}
+  {% include "article.html" %}
 {% else %}
   <article class="prose">{{ page.content | safe }}</article>
 {% endif %}

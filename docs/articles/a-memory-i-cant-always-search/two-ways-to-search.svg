@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 398" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#242823">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#56594e"/></marker></defs>
+<rect width="370" height="398" fill="#f9f8f3"/>
+<rect x="85" y="10" width="200" height="38" rx="6" fill="none" stroke="#242823"/>
+<text x="185.0" y="34.0" text-anchor="middle">My question</text>
+<path d="M185 48V72" fill="none" stroke="#56594e" marker-end="url(#a)"/>
+<rect x="85" y="74" width="200" height="38" rx="6" fill="none" stroke="#80442e"/>
+<text x="185.0" y="98.0" text-anchor="middle" fill="#80442e">Claude</text>
+<path d="M125 114V168" fill="none" stroke="#56594e" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M245 114V168" fill="none" stroke="#56594e" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="115" y="136" text-anchor="end" font-size="12.5" fill="#56594e">exact words,</text>
+<text x="115" y="152" text-anchor="end" font-size="12.5" fill="#56594e">names</text>
+<text x="255" y="136" text-anchor="start" font-size="12.5" fill="#56594e">meaning,</text>
+<text x="255" y="152" text-anchor="start" font-size="12.5" fill="#56594e">topics</text>
+<rect x="20" y="170" width="150" height="38" rx="6" fill="none" stroke="#242823"/>
+<text x="95.0" y="194.0" text-anchor="middle">Keyword search</text>
+<rect x="200" y="170" width="150" height="38" rx="6" fill="none" stroke="#242823"/>
+<text x="275.0" y="194.0" text-anchor="middle">Semantic search</text>
+<path d="M95 210V262" fill="none" stroke="#56594e" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M275 210V262" fill="none" stroke="#56594e" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="20" y="264" width="130" height="44" rx="6" fill="none" stroke="#242823"/>
+<text x="85.0" y="282.0" text-anchor="middle">Markdown</text>
+<text x="85.0" y="300.0" text-anchor="middle">notes</text>
+<rect x="220" y="264" width="130" height="44" rx="6" fill="none" stroke="#242823"/>
+<text x="285.0" y="291.0" text-anchor="middle">Local index</text>
+<path d="M150 286H218" fill="none" stroke="#56594e" marker-end="url(#a)"/>
+<text x="184" y="278" text-anchor="middle" font-size="12.5" fill="#56594e">split,</text>
+<text x="184" y="304" text-anchor="middle" font-size="12.5" fill="#56594e">embed</text>
+<path d="M285 93H362V330H185V348" fill="none" stroke="#56594e" marker-end="url(#a)"/>
+<rect x="85" y="350" width="200" height="38" rx="6" fill="none" stroke="#242823"/>
+<text x="185.0" y="374.0" text-anchor="middle">Answer with cited notes</text>
+</svg>
