@@ -35,7 +35,29 @@
   font-family: Georgia, "Times New Roman", serif;
   font-weight: normal;
 }
-.md-typeset h1 { color: inherit; }
+.md-typeset h1, .md-typeset h2 { text-wrap: balance; }
+
+/* Titles in the sizes of the home page */
+.md-typeset h1 {
+  margin: 0 0 .4em;
+  color: inherit;
+  font-size: clamp(38.4px, 6.5vw, 67.2px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+.md-typeset h2 {
+  margin: clamp(44px, 6vw, 64px) 0 12.8px;
+  font-size: clamp(25.6px, 3.2vw, 34.4px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+/* The blog page: its title, and the article titles in the list */
+.md-content__inner > header h1 { font-size: clamp(51.2px, 7.6vw, 105.6px); letter-spacing: -.065em; }
+.md-post h2 { margin-top: 8px; font-size: clamp(28.8px, 3.4vw, 48px); line-height: 1.12; letter-spacing: -.045em; }
+/* The line under a title */
+.md-typeset h1 + p, .md-post h2 + p { font: italic clamp(19.2px, 2.4vw, 23.2px)/1.45 Georgia, "Times New Roman", serif; }
+.md-typeset h1 + p { margin-bottom: clamp(32px, 4vw, 48px); }
+
 .md-typeset figure img { width: 400px; }
 /* Short names stay on one line. Long paths and commands belong in a block */
 .md-typeset :not(pre) > code { white-space: nowrap; }
