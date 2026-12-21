@@ -73,7 +73,7 @@ I didn’t write a search engine. [obsidian-notes-rag](https://github.com/proofg
 
 I tried it on a laptop first. When it proved useful, I moved it to the small desktop computer at home that stays on during the day, so I can ask from my phone and the search still runs next to my notes. About 1,800 notes became 4,560 passages. The first full indexing took a little under half an hour and cost a few cents at most.
 
-My own contribution is modest: one folder that holds everything, a fixed version of the tool, and a few scripts. It is [on GitHub](https://github.com/skounis/obsidian-rag-for-claude) if you want to follow along. I am an architect by trade, and I sleep better when I can point at a folder and say “that’s the application”.
+My own contribution is modest: one folder that holds everything, a fixed version of the tool, and a few scripts. It is [on GitHub](https://github.com/skounis/obsidian-rag-for-claude), and the steps are at the end of this article. I am an architect by trade, and I sleep better when I can point at a folder and say “that’s the application”.
 
 ## Did it help?
 
@@ -116,5 +116,51 @@ Think about privacy first. My index stays on my computer, but the text of my not
 It also needs a computer that is awake, with the Claude app open.
 
 If you have a few dozen notes, or you mostly look things up by name, Claude’s own search is probably enough. If you have years of notes written in whatever words came to mind that day, it is worth an afternoon.
+
+## How to set it up
+
+These are the steps I would give a friend. They are for a Mac, because that is where I run it. You need the Claude desktop app, an OpenAI API key with a low monthly budget limit, and [uv](https://docs.astral.sh/uv/), which installs with `brew install uv`.
+
+**1. Get the app.** In the terminal:
+
+```bash
+git clone https://github.com/skounis/obsidian-rag-for-claude.git ~/Apps/obsidian-rag-for-claude
+cd ~/Apps/obsidian-rag-for-claude
+./install.sh
+```
+
+**2. Tell it where your notes are.** Open `vault-search.env` in a text editor. Put the path to your vault in `OBSIDIAN_RAG_VAULT` and your key in `OPENAI_API_KEY`.
+
+**3. Choose what to leave out.** `config.toml` lists the folders that won’t be indexed. Do this before the next step, because indexing sends the text to OpenAI.
+
+**4. Build the index and try it.** For my 1,800 notes this took half an hour. Search for something you remember only vaguely:
+
+```bash
+./run.sh index
+./run.sh search "what did I think about learning to draw"
+```
+
+**5. Connect Claude.** Quit the Claude app completely, because it rewrites its settings while it runs. Then open `~/Library/Application Support/Claude/claude_desktop_config.json` and add this, with your own user name in the path. If the file already has an `mcpServers` part, add only the `vault-search` entry to it.
+
+```json
+{
+  "mcpServers": {
+    "vault-search": {
+      "command": "/Users/YOUR_USER/Apps/obsidian-rag-for-claude/run.sh",
+      "args": ["serve"]
+    }
+  }
+}
+```
+
+**6. Tell Claude when to use it.** Open Claude again and add this to your project instructions:
+
+> Use `search_notes` for topics and ideas. Use keyword search for names and exact terms. When unsure, use both, and cite the note.
+
+**7. Ask.** Describe a note without using its words. If the right page comes back, it works.
+
+After you change notes, run `./run.sh index` again. The [README](https://github.com/skounis/obsidian-rag-for-claude#readme) covers updates, removal and what to do when something goes wrong.
+
+## What changed for me
 
 I still don’t remember what I wrote, or when, or how I put it. The difference is that I no longer have to. I describe it, and most of the time the page comes back.
