@@ -35,6 +35,15 @@
   font-family: Georgia, "Times New Roman", serif;
   font-weight: normal;
 }
+/* The name instead of the logo. It stays the link to the home page */
+.md-logo img { display: none !important; }
+.md-logo::after { content: "Stavros Kounis"; font: normal .9rem/1.2rem Georgia, "Times New Roman", serif; letter-spacing: -.025em; white-space: nowrap; }
+.md-nav--primary .md-nav__title[for="__drawer"] { font-size: 0 !important; }
+.md-nav .md-nav__title[for="__drawer"] .md-logo { width: auto; }
+@media (min-width: 76.25em) {
+  .md-header__topic:first-child { visibility: hidden; }
+}
+
 .md-typeset h1, .md-typeset h2 { text-wrap: balance; }
 
 /* Titles in the sizes of the home page */
