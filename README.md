@@ -30,7 +30,7 @@ The source of each article is a note in my Obsidian vault. Change the note, then
 .venv/bin/python scripts/publish_article.py "/path/to/note.md"
 ```
 
-It writes the article and leaves out the private working notes. Zensical builds the list of articles itself. It stops if it finds a private link, an email address, a personal folder path or an API key, or if inline code is too long and needs its own block. Add `--check` to compare without writing. Then open a pull request.
+It writes the article and leaves out the private working notes. Zensical builds the list of articles itself, with the note's `description` as the summary. It stops if it finds a private link, an email address, a personal folder path or an API key, or if inline code is too long and needs its own block. Add `--check` to compare without writing. Then open a pull request.
 
 The menu shows Blog on every page except the home page, on purpose.
 

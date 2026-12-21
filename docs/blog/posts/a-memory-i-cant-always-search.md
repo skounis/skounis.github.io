@@ -1,16 +1,19 @@
 ---
 date: 2026-12-21
 slug: a-memory-i-cant-always-search
-description: "I keep years of notes and forget the words I used. How I gave Claude a second way to search my Obsidian vault, by meaning, and what two small tests showed."
+description: "I keep years of notes and forget the words I used. How I gave Claude a second way to search my Obsidian vault, by meaning, what two small tests showed, and the steps to set it up."
 ---
 
 # A memory I can’t always search
 
 *Agentic search meets RAG: teaching Claude to find notes by meaning*
 
-I keep a journal. Every morning I open a new page and write down what I need to do. During the day I add what I actually did, a link worth keeping, a thought that has nothing to do with anything else. Some entries are careful. Most are a few words typed between two meetings.
+I keep years of notes and forget the words I used. How I gave Claude a second way to search my Obsidian vault, by meaning, what two small tests showed, and the steps to set it up.
+{ .summary }
 
 <!-- more -->
+
+I keep a journal. Every morning I open a new page and write down what I need to do. During the day I add what I actually did, a link worth keeping, a thought that has nothing to do with anything else. Some entries are careful. Most are a few words typed between two meetings.
 
 I have done this for more than two years, in an Obsidian vault that also holds my notes, my drafts and my half-formed ideas. My information lives in other places too: Gmail, Google Docs, OneDrive. But the vault is the one I tend on purpose. Page by page, and without really planning it, I had built myself a memory.
 

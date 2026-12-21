@@ -4,6 +4,7 @@
     .venv/bin/python scripts/publish_article.py --check "/path/to/note.md"  compare only
 
 The note needs these properties: slug, title, subtitle, description, published.
+The description is the summary in the blog's list and in search engines.
 Everything from "# Working notes" on stays private. A mermaid diagram becomes a
 picture when this comment follows it, with the picture in a folder named after
 the slug, next to the note:
@@ -83,23 +84,24 @@ def build(note):
         if len(code) > 30:
             stop(f"this inline code is too long to read in a sentence, give it its own block: {code}")
 
-    # The blog page shows the text above "more"
-    first, _, rest = curly(body).partition("\n\n")
+    # The blog page shows the text above "more". The article hides the summary (extra.css)
+    summary = curly(meta["description"])
     page = f"""---
 date: {meta['published']}
 slug: {slug}
-description: {quoted(curly(meta['description']))}
+description: {quoted(summary)}
 ---
 
 # {curly(meta['title'])}
 
 *{curly(meta['subtitle'])}*
 
-{first}
+{summary}
+{{ .summary }}
 
 <!-- more -->
 
-{rest}
+{curly(body)}
 """
     out = {f"{slug}/{name}": data for name, data in files.items()}
     out[f"{slug}.md"] = page.encode("utf-8")

@@ -65,6 +65,10 @@
 /* Short names stay on one line. Long paths and commands belong in a block */
 .md-typeset :not(pre) > code { white-space: nowrap; }
 
+/* The summary is for the blog page's list, not for the article itself */
+.md-typeset .summary { display: none; }
+.md-post--excerpt .summary { display: block; }
+
 /* The blog page hides its empty sidebars: the title starts at the left edge, and the rest is indented, as on the home page */
 .md-sidebar--primary[hidden] ~ .md-content .md-post--excerpt { max-width: 640px; }
 @media (min-width: 641px) {
