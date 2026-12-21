@@ -1,6 +1,6 @@
 ---
 article: true
-title: A memory I can’t always search
+title: "A memory I can’t always search"
 subtitle: "Agentic search meets RAG: teaching Claude to find notes by meaning"
 description: "I keep years of notes and forget the words I used. How I gave Claude a second way to search my Obsidian vault, by meaning, and what two small tests showed."
 date: 2026-12-21
@@ -29,7 +29,7 @@ That piece is retrieval-augmented generation, or RAG: a search that works on mea
 
 Out of the box, Claude Code keeps no index of my notes. It works the way I would at a terminal. I ask which embedding tool I chose, and it turns the question into words worth trying: “embedding”, “vector”, perhaps “decision”. It searches file names and text for them, opens the notes that look promising, and reads. If the answer isn’t there, it picks other words and goes round again.
 
-<figure><img src="how-claude-searches.svg?v=2" alt="Claude chooses search words, searches names and text, and reads the promising files. If that is not enough it tries other words. Otherwise it answers." loading="lazy"><figcaption>How Claude looks for a file</figcaption></figure>
+<figure><img src="how-claude-searches.svg?v=1be5691c" alt="Claude chooses search words, searches names and text, and reads the promising files. If that is not enough it tries other words. Otherwise it answers." loading="lazy"><figcaption>How Claude looks for a file</figcaption></figure>
 
 This is called agentic search, because the model decides each next step.
 
@@ -55,7 +55,7 @@ When I ask a question, the question becomes numbers too, and the program returns
 
 What makes it fit with Claude is that I didn’t build a separate chatbot. I gave Claude one more tool. It connects through the [Model Context Protocol](https://modelcontextprotocol.io), or MCP, a standard way for an AI app to use outside programs. Claude decides when to search by meaning, when to search by word, and when to do both.
 
-<figure><img src="two-ways-to-search.svg?v=2" alt="Claude sends exact words and names to keyword search, which reads the Markdown notes. It sends meaning and topics to semantic search, which reads a local index built from the same notes. Both return results to Claude, which answers and cites the notes." loading="lazy"><figcaption>Two ways to search, and Claude chooses</figcaption></figure>
+<figure><img src="two-ways-to-search.svg?v=c3bf288d" alt="Claude sends exact words and names to keyword search, which reads the Markdown notes. It sends meaning and topics to semantic search, which reads a local index built from the same notes. Both return results to Claude, which answers and cites the notes." loading="lazy"><figcaption>Two ways to search, and Claude chooses</figcaption></figure>
 
 The two are good at different things:
 
