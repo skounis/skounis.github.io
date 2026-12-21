@@ -1,11 +1,17 @@
 ---
-article: true
-title: A memory I can’t always search
-subtitle: "Agentic search meets RAG: teaching Claude to find notes by meaning"
-description: "I keep years of notes and forget the words I used. How I gave Claude a second way to search my Obsidian vault, by meaning, and what two small tests showed."
 date: 2026-12-21
-date_label: 21 December 2026
+slug: a-memory-i-cant-always-search
+description: "I keep years of notes and forget the words I used. How I gave Claude a second way to search my Obsidian vault, by meaning, what two small tests showed, and the steps to set it up."
 ---
+
+# A memory I can’t always search
+
+*Agentic search meets RAG: teaching Claude to find notes by meaning*
+
+I keep years of notes and forget the words I used. How I gave Claude a second way to search my Obsidian vault, by meaning, what two small tests showed, and the steps to set it up.
+{ .summary }
+
+<!-- more -->
 
 I keep a journal. Every morning I open a new page and write down what I need to do. During the day I add what I actually did, a link worth keeping, a thought that has nothing to do with anything else. Some entries are careful. Most are a few words typed between two meetings.
 
@@ -29,7 +35,10 @@ That piece is retrieval-augmented generation, or RAG: a search that works on mea
 
 Out of the box, Claude Code keeps no index of my notes. It works the way I would at a terminal. I ask which embedding tool I chose, and it turns the question into words worth trying: “embedding”, “vector”, perhaps “decision”. It searches file names and text for them, opens the notes that look promising, and reads. If the answer isn’t there, it picks other words and goes round again.
 
-<figure><img src="how-claude-searches.svg?v=2" alt="Claude chooses search words, searches names and text, and reads the promising files. If that is not enough it tries other words. Otherwise it answers." loading="lazy"><figcaption>How Claude looks for a file</figcaption></figure>
+<figure markdown="span">
+  ![Claude chooses search words, searches names and text, and reads the promising files. If that is not enough it tries other words. Otherwise it answers.](a-memory-i-cant-always-search/how-claude-searches.svg?v=1be5691c)
+  <figcaption>How Claude looks for a file</figcaption>
+</figure>
 
 This is called agentic search, because the model decides each next step.
 
@@ -55,7 +64,10 @@ When I ask a question, the question becomes numbers too, and the program returns
 
 What makes it fit with Claude is that I didn’t build a separate chatbot. I gave Claude one more tool. It connects through the [Model Context Protocol](https://modelcontextprotocol.io), or MCP, a standard way for an AI app to use outside programs. Claude decides when to search by meaning, when to search by word, and when to do both.
 
-<figure><img src="two-ways-to-search.svg?v=2" alt="Claude sends exact words and names to keyword search, which reads the Markdown notes. It sends meaning and topics to semantic search, which reads a local index built from the same notes. Both return results to Claude, which answers and cites the notes." loading="lazy"><figcaption>Two ways to search, and Claude chooses</figcaption></figure>
+<figure markdown="span">
+  ![Claude sends exact words and names to keyword search, which reads the Markdown notes. It sends meaning and topics to semantic search, which reads a local index built from the same notes. Both return results to Claude, which answers and cites the notes.](a-memory-i-cant-always-search/two-ways-to-search.svg?v=c3bf288d)
+  <figcaption>Two ways to search, and Claude chooses</figcaption>
+</figure>
 
 The two are good at different things:
 
@@ -124,14 +136,88 @@ These are the steps I would give a friend. They are for a Mac, because that is w
 **1. Get the app.** In the terminal:
 
 ```bash
-git clone https://github.com/skounis/obsidian-rag-for-claude.git ~/Apps/obsidian-rag-for-claude
-cd ~/Apps/obsidian-rag-for-claude
+mkdir -p ~/Apps && cd ~/Apps
+git clone https://github.com/skounis/obsidian-rag-for-claude.git
+cd obsidian-rag-for-claude
 ./install.sh
 ```
 
-**2. Tell it where your notes are.** Open `vault-search.env` in a text editor. Put the path to your vault in `OBSIDIAN_RAG_VAULT` and your key in `OPENAI_API_KEY`.
+The installer ends with:
 
-**3. Choose what to leave out.** `config.toml` lists the folders that won’t be indexed. Do this before the next step, because indexing sends the text to OpenAI.
+```text
+Created vault-search.env: edit it to set the vault path and API key.
+Installed: obsidian-notes-rag 1.4.3
+```
+
+**2. Tell it where your notes are.** Open `vault-search.env`:
+
+```bash
+open -e vault-search.env
+```
+
+Set `OBSIDIAN_RAG_VAULT` to the path of your vault and `OPENAI_API_KEY` to your key:
+
+```bash title="vault-search.env" hl_lines="8 14"
+# Copy to vault-search.env (install.sh does this) and fill in.
+# vault-search.env is git-ignored and readable only by you (chmod 600).
+
+# Embedding provider: openai (default), ollama or lmstudio
+OBSIDIAN_RAG_PROVIDER=openai
+
+# Absolute path to the vault (quotes needed if it has spaces)
+OBSIDIAN_RAG_VAULT="/path/to/your/Obsidian Vault"
+
+# Index location. Leave unset to use ./index inside this folder.
+# OBSIDIAN_RAG_DATA=
+
+# OpenAI API key (create one with a low monthly budget limit)
+OPENAI_API_KEY=
+```
+
+For example:
+
+```bash
+OBSIDIAN_RAG_VAULT="/Users/YOUR_USER/Documents/My Vault"
+OPENAI_API_KEY=your-key-goes-here
+```
+
+**3. Choose what to leave out.** Indexing sends the text of your notes to OpenAI, so first exclude the folders you want to keep private. Open `config.toml`:
+
+```bash
+open -e config.toml
+```
+
+Replace `copilot` with your own folder:
+
+```toml title="config.toml" hl_lines="12-16"
+# obsidian-notes-rag settings that can't be set with environment variables.
+# No secrets here: the vault path, provider and API key live in vault-search.env.
+# The tool reads this file from its platform config dir; on macOS:
+#   ~/Library/Application Support/obsidian-notes-rag/config.toml -> symlink to this file
+
+[indexer]
+# Folders to leave out of the index (in addition to .obsidian, .trash, attachments).
+# "copilot/" is an example: replace it with your own folders, then run
+# ./run.sh index --clear
+# Python 3.12 path matching is not recursive, so list one pattern per depth.
+extra_exclude_patterns = [
+    "copilot/*",
+    "copilot/*/*",
+    "copilot/*/*/*",
+    "copilot/*/*/*/*",
+    "copilot/*/*/*/*/*",
+]
+```
+
+Each line covers one more level of subfolders. For a folder called `Private` with two levels inside it:
+
+```toml
+extra_exclude_patterns = [
+    "Private/*",
+    "Private/*/*",
+    "Private/*/*/*",
+]
+```
 
 **4. Build the index and try it.** For my 1,800 notes this took half an hour. Search for something you remember only vaguely:
 
@@ -140,9 +226,15 @@ cd ~/Apps/obsidian-rag-for-claude
 ./run.sh search "what did I think about learning to draw"
 ```
 
-**5. Connect Claude.** Quit the Claude app completely, because it rewrites its settings while it runs. Then open `~/Library/Application Support/Claude/claude_desktop_config.json` and add this, with your own user name in the path. If the file already has an `mcpServers` part, add only the `vault-search` entry to it.
+**5. Connect Claude.** Quit the Claude app completely, because it rewrites its settings while it runs. Then open its settings file:
 
-```json
+```text
+~/Library/Application Support/Claude/claude_desktop_config.json
+```
+
+Add the `vault-search` server and replace `YOUR_USER` with your user name. If the file already has an `mcpServers` part, add only the `vault-search` entry.
+
+```json title="claude_desktop_config.json" hl_lines="4"
 {
   "mcpServers": {
     "vault-search": {

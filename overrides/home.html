@@ -1,20 +1,149 @@
-<section class="hero"><p class="meta">Enterprise architect &amp; software engineer<br>Brussels, Belgium</p>
-<h1>
-{% for headline in page.meta.headlines %}
-  <span class="headline">
-    <span class="line"><span>{{ headline.first }}</span></span>
-    <span class="line"><span>{{ headline.second }} <em>{{ headline.emphasis }}</em></span></span>
-  </span>
-{% endfor %}
-</h1>
-<p class="intro">{% for phrase in page.meta.tagline %}<span>{{ phrase }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
-<p class="intro role-note">{{ page.meta.intro }}</p></section>
-<section id="projects" aria-labelledby="work-title"><h2 class="section-title" id="work-title">Selected work</h2>
-{% for project in page.meta.work %}
-<article class="entry"><p class="meta">{{ project.date_label }}</p><div>
-<h3>{{ project.title }}</h3>
-<p>{{ project.value }}</p>
-<p class="role-note">{{ project.role }}</p>
-</div></article>
-{% endfor %}
-</section>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{% set meta = page.meta if page and page.meta else {} %}
+{% set description = meta.description or config.site_description %}
+{% set title = config.site_name ~ " | " ~ (page.title or "Page not found") %}
+{% set root = base_url ~ "/" if base_url != "/" else "/" %}
+<link rel="icon" type="image/svg+xml" href="{{ root }}favicon.svg">
+<title>{{ title | e }}</title>
+<meta name="description" content="{{ description | e }}">
+{% if page.canonical_url %}
+<link rel="canonical" href="{{ page.canonical_url }}">
+{% endif %}
+<meta property="og:type" content="website">
+{% if page.canonical_url %}
+<meta property="og:url" content="{{ page.canonical_url }}">
+{% endif %}
+<meta property="og:title" content="{{ title | e }}">
+<meta property="og:description" content="{% if meta.home %}Public systems that work across borders. Enterprise transformations that deliver the strategy.{% else %}{{ description | e }}{% endif %}">
+<meta property="og:image" content="https://koun.is/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stavros Kounis. Public systems that work across borders. Enterprise transformations that deliver the strategy.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Stavros Kounis",
+  "url": "https://koun.is/",
+  "jobTitle": "Enterprise architect and software engineer",
+  "sameAs": ["https://www.linkedin.com/in/stavroskounis/", "https://github.com/skounis"]
+}
+</script>
+<script>
+if (Math.random() < 0.5) document.documentElement.classList.add('enterprise-first');
+</script>
+<style>
+:root { --ink:#242823; --paper:#f9f8f3; --accent:#80442e; --rail:clamp(10rem,21vw,19rem); }
+* { box-sizing:border-box; }
+html { background:var(--paper); color:var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior:smooth; }
+}
+body { max-width:76rem; margin:auto; padding:0 clamp(1.35rem,6vw,5.5rem); font:1.04rem/1.65 system-ui,sans-serif; }
+a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:.25em; }
+a:hover { text-decoration-thickness:2px; }
+a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+header { display:flex; align-items:baseline; justify-content:space-between; padding:1.45rem 0; }
+.name { font:1.4rem Georgia,serif; color:inherit; text-decoration:none; letter-spacing:-.04em; }
+nav { display:flex; gap:1.4rem; font-size:.9rem; }
+nav a { color:inherit; }
+.hero { padding:clamp(4rem,9vw,8rem) 0 clamp(4rem,7vw,6rem); }
+.meta,.section-title { font:normal .82rem/1.65 Consolas,'Courier New',monospace; color:#56594e; margin:0; }
+h1,h3,footer h2 { font-family:Georgia,'Times New Roman',serif; font-weight:normal; text-wrap:balance; }
+h1 { margin:.28em 0 .45em; font-size:clamp(3rem,7.6vw,6.6rem); letter-spacing:-.065em; line-height:1.02; }
+h1 em { color:var(--accent); font-weight:normal; }
+.intro { margin:0 0 0 var(--rail); max-width:32em; font-size:clamp(1.1rem,1.8vw,1.36rem); }
+.intro > span { display:inline-block; max-width:100%; }
+.section-title { color:var(--accent); margin:0 0 clamp(1.75rem,4vw,3rem); letter-spacing:.045em; }
+.entry,footer { display:grid; grid-template-columns:var(--rail) minmax(0,1fr); }
+.entry + .entry { margin-top:clamp(3rem,6.5vw,5.75rem); }
+.entry .meta,footer .meta { padding-top:.35rem; }
+h3,footer h2 { margin:0; font-size:clamp(1.8rem,3.4vw,3rem); line-height:1.12; letter-spacing:-.045em; }
+.entry div p,footer div p { max-width:56ch; margin:.75rem 0 0; }
+footer { margin:clamp(5rem,10vw,9rem) 0 2.5rem; align-items:baseline; }
+@media(max-width:640px) {
+  .entry,footer { grid-template-columns:1fr; gap:.45rem; }
+  .intro { margin-left:0; }
+  h1 { font-size:clamp(2.6rem,9vw,3.6rem); }
+}
+.terminal-launch { position:fixed; right:max(1.25rem,env(safe-area-inset-right)); bottom:max(1rem,env(safe-area-inset-bottom)); padding:.65rem 1rem; border-radius:2rem; background:var(--ink); color:var(--paper); text-decoration:none; font:.9rem/1.6 Consolas,monospace; }
+footer { padding-bottom:3rem; }
+#shell { --gap:clamp(.5rem,2vw,2rem); inset:var(--gap) var(--gap) auto; margin:0 auto; width:calc(100% - var(--gap) - var(--gap)); max-width:none; height:calc(100dvh - var(--gap) - max(4.5rem,calc(env(safe-area-inset-bottom) + 3.5rem))); max-height:none; padding:0; border:0; overflow:visible; background:transparent; }
+#shell::backdrop { background:rgb(24 28 24 / 50%); }
+.shell-window { position:absolute; inset:0; overflow:hidden; border-radius:12px; }
+.shell-window iframe { position:absolute; --gutter:clamp(8px,1.5vw,20px); inset:calc(0px - var(--gutter)) auto auto calc(0px - var(--gutter)); width:calc(100% + 2 * var(--gutter)); height:calc(100% + 2 * var(--gutter)); border:0; }
+.terminal-launch { border:0; cursor:pointer; }
+footer div { display:flex; flex-wrap:wrap; gap:1.4rem; }
+.intro.role-note, .entry div .role-note { margin-top:1.35rem; font-family:Georgia,serif; font-style:italic; }
+@keyframes reveal {
+  0%,44.776% { transform:translateY(0); }
+  50%,94.776% { transform:translateY(-110%); }
+  94.777% { transform:translateY(110%); }
+  100% { transform:translateY(0); }
+}
+.hero { container-type:inline-size; }
+h1 { display:grid; gap:.55em; font-size:min(7.6vw,6.6rem,9.2cqi); line-height:1.16; }
+.line, .line > span { display:block; }
+@media(max-width:640px) {
+  h1 { font-size:min(8vw,9.2cqi); }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .headline { grid-area:1/1; }
+  .headline:last-child, .enterprise-first .headline:first-child { --delay:-6.7s; }
+  .enterprise-first .headline:last-child { --delay:0s; }
+  .line { overflow:hidden; }
+  .line > span { animation:reveal 13.4s cubic-bezier(.76,0,.24,1) var(--delay,0s) infinite; }
+}
+.prose { max-width:65ch; margin:4rem auto; overflow-wrap:anywhere; }
+.prose h1 { display:block; font-size:clamp(2rem,5vw,4rem); }
+.prose img { max-width:100%; }
+.prose pre { overflow:auto; }
+</style></head><body>
+<header><a class="name" href="/">Stavros Kounis</a><nav aria-label="Main"><a href="#projects">Work</a><a href="#contact">Contact</a></nav></header>
+<main id="top">
+
+  {% include "home-content.html" %}
+
+</main>
+<footer id="contact" aria-label="Contact"><p class="meta">Brussels, Belgium</p><div><a href="mailto:hello@koun.is">hello@koun.is</a><a href="https://www.linkedin.com/in/stavroskounis/">LinkedIn <span aria-hidden="true">&nearr;</span></a><a href="https://github.com/skounis">GitHub <span aria-hidden="true">&nearr;</span></a></div></footer>
+{% include "terminal.html" %}
+<script>
+const contact = document.getElementById('contact');
+const contactLinks = contact.querySelectorAll('a');
+let arrivalTimer;
+
+function highlightContact() {
+  window.removeEventListener('scroll', waitForArrival);
+  if (contact.getBoundingClientRect().top > 1 &&
+      window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 2) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const accent = { textDecorationThickness: '3px' };
+  for (const link of contactLinks) {
+    link.animate(reduced ? [accent, accent] : [{}, accent, {}], {
+      duration: reduced ? 1800 : 900,
+      iterations: reduced ? 1 : 2,
+      easing: 'ease-in-out'
+    });
+  }
+}
+
+function waitForArrival() {
+  clearTimeout(arrivalTimer);
+  arrivalTimer = setTimeout(highlightContact, 120);
+}
+
+document.querySelector('header nav a[href="#contact"]').addEventListener('click', event => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  for (const link of contactLinks) {
+    for (const animation of link.getAnimations()) animation.cancel();
+  }
+  window.addEventListener('scroll', waitForArrival, { passive: true });
+  waitForArrival();
+});
+
+{% include "terminal-script.html" %}
+</script>
+</body></html>

@@ -1,0 +1,85 @@
+/* Colours and fonts of the home page, on Zensical's own layout. The home page never loads this. */
+:root { --md-text-font: system-ui; --md-code-font: Consolas, "Courier New"; }
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f9f8f3;
+  --md-default-bg-color--light: rgb(249 248 243 / 80%);
+  --md-default-fg-color: #242823;
+  --md-default-fg-color--light: #56594e;
+  --md-default-fg-color--lighter: rgb(36 40 35 / 22%);
+  --md-default-fg-color--lightest: rgb(36 40 35 / 8%);
+  --md-typeset-color: #242823;
+  --md-typeset-a-color: #80442e;
+  --md-accent-fg-color: #80442e;
+  --md-accent-fg-color--transparent: rgb(128 68 46 / 10%);
+  --md-primary-fg-color: #80442e;
+  --md-typeset-mark-color: rgb(128 68 46 / 18%);
+  --md-code-bg-color: #f0efe9;
+  --md-code-fg-color: #242823;
+  --md-code-hl-color: #80442e;
+  --md-code-hl-color--light: rgb(128 68 46 / 12%);
+  --md-code-hl-string-color: #80442e;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #d99a80;
+  --md-accent-fg-color: #d99a80;
+  --md-accent-fg-color--transparent: rgb(217 154 128 / 10%);
+  --md-primary-fg-color: #d99a80;
+  --md-typeset-mark-color: rgb(217 154 128 / 28%);
+  --md-code-hl-color: #d99a80;
+  --md-code-hl-color--light: rgb(217 154 128 / 16%);
+}
+
+.md-header__topic:first-child, .md-typeset h1, .md-typeset h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+}
+/* The name instead of the logo. It stays the link to the home page */
+.md-logo img { display: none !important; }
+.md-logo::after { content: "Stavros Kounis"; font: normal .9rem/1.2rem Georgia, "Times New Roman", serif; letter-spacing: -.025em; white-space: nowrap; }
+.md-nav--primary .md-nav__title[for="__drawer"] { font-size: 0 !important; }
+.md-nav .md-nav__title[for="__drawer"] .md-logo { width: auto; }
+@media (min-width: 76.25em) {
+  .md-header__topic:first-child { visibility: hidden; }
+}
+
+.md-typeset h1, .md-typeset h2 { text-wrap: balance; }
+
+/* Titles in the sizes of the home page */
+.md-typeset h1 {
+  margin: 0 0 .4em;
+  color: inherit;
+  font-size: clamp(38.4px, 6.5vw, 67.2px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+.md-typeset h2 {
+  margin: clamp(44px, 6vw, 64px) 0 12.8px;
+  font-size: clamp(25.6px, 3.2vw, 34.4px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+/* The blog page: its title, and the article titles in the list */
+.md-content__inner > header h1 { font-size: clamp(51.2px, 7.6vw, 105.6px); letter-spacing: -.065em; }
+.md-post h2 { margin-top: 8px; font-size: clamp(28.8px, 3.4vw, 48px); line-height: 1.12; letter-spacing: -.045em; }
+/* The line under a title */
+.md-typeset h1 + p, .md-post h2 + p { font: italic clamp(19.2px, 2.4vw, 23.2px)/1.45 Georgia, "Times New Roman", serif; }
+.md-typeset h1 + p { margin-bottom: clamp(32px, 4vw, 48px); }
+/* On the blog page, the page's own line is larger than the ones in the list */
+.md-content__inner > header h1 + p { font-size: clamp(22.4px, 3vw, 28px); text-wrap: balance; }
+.md-post h2 + p { font-size: clamp(17.6px, 1.8vw, 19.2px); }
+
+.md-typeset figure img { width: 400px; }
+/* Short names stay on one line. Long paths and commands belong in a block */
+.md-typeset :not(pre) > code { white-space: nowrap; }
+
+/* The summary is for the blog page's list, not for the article itself */
+.md-typeset .summary { display: none; }
+.md-post--excerpt .summary { display: block; }
+
+/* The blog page hides its empty sidebars: the title starts at the left edge, and the rest is indented, as on the home page */
+.md-sidebar--primary[hidden] ~ .md-content .md-post--excerpt { max-width: 640px; }
+@media (min-width: 641px) {
+  .md-sidebar--primary[hidden] ~ .md-content :is(header h1 + p, .md-post--excerpt) { margin-left: clamp(160px, 21vw, 304px); }
+}
