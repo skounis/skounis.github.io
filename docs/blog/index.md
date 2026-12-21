@@ -1,6 +1,6 @@
 ---
 articles_index: true
-title: Articles
+title: Field notes
 description: "Articles by Stavros Kounis on architecture, AI and software, and on what happens between the plan and the working result."
 intro: What happens between the drawing and the building.
 articles:

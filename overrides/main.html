@@ -101,7 +101,7 @@ h1 { display:grid; gap:.55em; font-size:min(7.6vw,6.6rem,9.2cqi); line-height:1.
 .prose img { max-width:100%; }
 .prose pre { overflow:auto; }
 </style>{% if meta.article or meta.articles_index %}{% include "article-style.html" %}{% endif %}</head><body>
-<header><a class="name" href="{% if meta.home %}#top{% else %}{{ root }}{% endif %}">Stavros Kounis</a><nav aria-label="Main"><a href="{% if not meta.home %}{{ root }}{% endif %}#projects">Work</a>{% if not meta.home %}<a href="{{ root }}articles/"{% if meta.articles_index %} aria-current="page"{% endif %}>Articles</a>{% endif %}<a href="#contact">Contact</a></nav></header>
+<header><a class="name" href="{% if meta.home %}#top{% else %}{{ root }}{% endif %}">Stavros Kounis</a><nav aria-label="Main"><a href="{% if not meta.home %}{{ root }}{% endif %}#projects">Work</a>{% if not meta.home %}<a href="{{ root }}blog/"{% if meta.articles_index %} aria-current="page"{% endif %}>Blog</a>{% endif %}<a href="#contact">Contact</a></nav></header>
 <main id="top">
 {% if meta.home %}
   {% include "home.html" %}
